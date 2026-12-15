@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mohammed Quamaruddin, Data Analyst</title>
+<meta name="claude:search" content="A personal portfolio website for a Hyderabad data analyst who builds Power BI dashboards, SQL and Excel reports and healthcare analytics. Visitors watch a glowing 3D bar chart sort itself on scroll, push an interactive dot grid, follow data packets through an animated pipeline, flip through stacked dashboard project cards, spin a 3D skills sphere and get in touch by email or LinkedIn. Dark graphite with a vivid orange accent, an animated analytics resume site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f1215;--bg2:#161b20;--card:#1b2128;--ink:#eef1f4;--mut:#9aa5b1;--line:rgba(238,241,244,.1);--ac:#ff5a36;--ac2:#ffb199;--lt:#eef0ec;--lti:#14181c;--ltm:#5a6570;--disp:"Sora",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;overflow-x:clip}html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Inter",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--disp);font-weight:600;line-height:1.06;margin:0;letter-spacing:-.02em}
+h2{font-size:clamp(36px,5vw,64px)}
+a{color:inherit}img{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,18px)}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;font:600 15px var(--disp);text-decoration:none;cursor:pointer;overflow:hidden;isolation:isolate}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--ac);border-radius:inherit;transform:translateY(101%);transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.btn:hover::before{transform:none}.btn:hover{border-color:var(--ac);color:#fff}
+.btn.p{background:var(--ac);border-color:var(--ac);color:#fff}.btn.p::before{background:#fff}.btn.p:hover{color:var(--lti)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+.lead{color:var(--mut);max-width:58ch}
+.light{background:var(--lt);color:var(--lti)}.light .lead{color:var(--ltm)}
+.eb{display:inline-block;font:500 13px var(--mono);color:var(--ac);margin-bottom:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div id="pre" aria-hidden="true"><p id="pt">LOADING DATA</p><b id="pp">0</b><i><em id="pb"></em></i></div>
+<div id="cur" aria-hidden="true"><span id="cd"></span><span id="cr"><em id="cl"></em></span></div>
+<div id="sbar" aria-hidden="true"></div>
+<style>
+#pre{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-content:center;justify-items:center;gap:12px;transition:clip-path 1.1s cubic-bezier(.77,0,.18,1);clip-path:inset(0)}
+#pre.done{clip-path:inset(0 0 100% 0)}
+#pre p{margin:0;font:500 13px var(--mono);color:var(--ac);letter-spacing:.2em}
+#pre b{font:600 clamp(70px,14vw,170px)/1 var(--disp);font-variant-numeric:tabular-nums}
+#pre i{display:block;width:200px;height:2px;background:var(--line)}#pre em{display:block;height:100%;width:0;background:var(--ac);transition:width .3s}
+#sbar{position:fixed;inset:0 0 auto;height:3px;transform-origin:0;transform:scaleX(0);background:var(--ac);z-index:40}
+#cur{position:fixed;inset:0;pointer-events:none;z-index:95}
+#cd,#cr{position:fixed;left:0;top:0;border-radius:50%;translate:-50% -50%}
+#cd{width:8px;height:8px;background:var(--ac)}
+#cr{width:42px;height:42px;border:1.5px solid rgba(255,90,54,.7);display:grid;place-items:center;transition:width .35s,height .35s,background .35s,border-color .35s}
+#cr.big{width:96px;height:96px;background:var(--ac);border-color:var(--ac)}
+#cr em{font:600 12px var(--disp);font-style:normal;color:#fff;opacity:0;transition:opacity .2s}#cr.big em{opacity:1}
+@media (hover:none){#cur{display:none}}
+</style>
+
+<header id="nav">
+<style>
+#nav{position:fixed;inset:0 0 auto;z-index:30;transition:background .35s,border-color .35s,translate .4s;border-bottom:1px solid transparent}
+#nav.solid{background:rgba(15,18,21,.82);backdrop-filter:blur(14px);border-color:var(--line)}
+#nav.hide{translate:0 -100%}
+#nav .wrap{display:flex;align-items:center;gap:26px;height:72px}
+.logo{display:flex;align-items:center;gap:10px;margin-right:auto;text-decoration:none;font:600 17px var(--disp)}
+.logo span{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:var(--ac);color:#fff;font-size:15px}
+#nav nav{display:flex;gap:22px;font-size:15px}#nav nav a{text-decoration:none;color:var(--mut);transition:color .2s}#nav nav a:hover{color:var(--ink)}
+#nav .btn{min-height:44px;padding:0 18px}
+.lin{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);color:var(--ink);transition:background .3s,border-color .3s}.lin:hover{background:#0a66c2;border-color:#0a66c2}.lin svg{width:18px;height:18px}
+@media(max-width:860px){#nav nav{display:none}}
+@media(max-width:420px){.logo b{display:none}}
+</style>
+<div class="wrap">
+<a class="logo" href="#top"><span>MQ</span><b>Mohammed Quamaruddin</b></a>
+<nav aria-label="Sections"><a href="#work">Projects</a><a href="#exp">Experience</a><a href="#skills">Skills</a><a href="#certs">Certificates</a></nav>
+<a class="lin" href="https://www.linkedin.com/in/mohammedquamaruddin" target="_blank" rel="noopener" aria-label="LinkedIn profile"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;fill:currentColor;stroke:none"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM10 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"/></svg></a><a class="btn p mag" href="#contact">Hire me</a>
+</div>
+</header>
+
+<main id="top">
+
+<section id="hero">
+<style>
+#hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+#hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,rgba(15,18,21,.82) 30%,rgba(15,18,21,0) 60%);pointer-events:none}
+#hero .wrap{position:relative;z-index:2;width:100%;padding-block:120px 90px;pointer-events:none}
+#hero .copy{max-width:640px;pointer-events:auto}
+.who{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+.av{position:relative;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:600 20px var(--disp);background:var(--card);overflow:hidden}
+.av::before{content:"";position:absolute;inset:-2px;border-radius:50%;background:conic-gradient(var(--ac),transparent 60%,var(--ac));animation:sp 4s linear infinite;z-index:-1}
+.av{isolation:isolate;border:2px solid transparent}
+.av span{position:absolute;inset:2px;border-radius:50%;background:var(--card);display:grid;place-items:center}
+.av img{position:absolute;inset:2px;width:calc(100% - 4px);height:calc(100% - 4px);border-radius:50%;object-fit:cover}
+@keyframes sp{to{rotate:360deg}}
+.who p{margin:0;font-size:14px;color:var(--mut);line-height:1.4}.who strong{display:block;color:var(--ink);font-size:16px}
+.live{display:inline-flex;align-items:center;gap:6px;color:#7ee0a8}.live::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 0 0 rgba(126,224,168,.6);animation:pu 2s infinite}
+@keyframes pu{70%{box-shadow:0 0 0 8px rgba(126,224,168,0)}}
+#hero h1{font-size:clamp(44px,6.6vw,92px);font-weight:600}
+#sw{color:var(--ac);display:inline-block;min-width:5ch}
+#hero .lead{font-size:clamp(16px,1.3vw,19px);margin:24px 0 30px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.chip{position:absolute;z-index:2;display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:14px;background:rgba(27,33,40,.55);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(10px);font:500 12.5px var(--mono);color:#dfe5ea;pointer-events:none}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--ac);box-shadow:0 0 12px var(--ac)}
+.c1{right:9%;top:22%}.c2{right:30%;top:68%}.c3{right:5%;top:60%}
+.cue{position:absolute;z-index:2;left:50%;bottom:24px;translate:-50% 0;display:grid;justify-items:center;gap:8px;font:500 12px var(--mono);color:var(--mut)}
+.cue i{width:22px;height:34px;border:1.5px solid var(--mut);border-radius:12px;position:relative}.cue i::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--ac);animation:wh 1.6s infinite}
+@keyframes wh{to{translate:0 10px;opacity:0}}
+@media(max-width:860px){#hero{align-items:flex-end}#gl{height:52svh}#hero::after{background:linear-gradient(0deg,var(--bg) 0%,var(--bg) calc(100% - 52svh),rgba(15,18,21,0) calc(100% - 30svh))}#hero .wrap{padding-top:44svh}.cue,.chip{display:none}}
+</style>
+<canvas id="gl" aria-label="A glowing 3D bar chart that sorts itself into order as you scroll"></canvas>
+<div class="chip c1"><i></i>Auto refresh · on</div>
+<div class="chip c2"><i></i>Row-level security</div>
+<div class="chip c3"><i></i>DAX measures</div>
+<div class="wrap"><div class="copy">
+<div class="who"><div class="av" id="av"><span>MQ</span></div><p><strong>Mohammed Quamaruddin</strong>Data Analyst · Hyderabad<br><span class="live">Open to opportunities</span></p></div>
+<h1 id="h1">I turn raw data into <span id="sw">decisions</span></h1>
+<p class="lead">Power BI dashboards, SQL and Excel reporting for healthcare and business teams. I build the whole pipeline, from APIs and Power Query to the data model, DAX and a secure, auto-refreshing report.</p>
+<div class="cta"><a class="btn p mag" href="#work">See my projects</a><a class="btn mag" href="https://www.linkedin.com/in/mohammedquamaruddin" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;fill:currentColor;stroke:none"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM10 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"/></svg>LinkedIn</a></div>
+</div></div>
+<div class="cue"><i></i>SCROLL</div>
+</section>
+
+<div class="mq" aria-hidden="true">
+<style>
+.mq{overflow:hidden;background:var(--ac);color:#fff;padding:16px 0;rotate:-1.5deg;margin:-10px -2vw 0;position:relative;z-index:3}
+.mq div{display:flex;gap:44px;width:max-content;font:600 clamp(24px,3vw,40px)/1 var(--disp);white-space:nowrap;will-change:transform}
+.mq span{display:inline-flex;align-items:center;gap:44px}.mq span::after{content:"";width:12px;height:12px;background:#fff;rotate:45deg}
+.mq.b{background:var(--lti);color:var(--ink);rotate:1deg;margin-top:-8px}.mq.b span::after{background:var(--ac)}
+</style>
+<div id="mq1"></div>
+</div>
+<div class="mq b" aria-hidden="true"><div id="mq2"></div></div>
+
+<section id="nums">
+<style>
+#nums{position:relative;padding-block:clamp(90px,10vw,150px);overflow:hidden}
+#dots{position:absolute;inset:0;width:100%;height:100%;display:block}
+#nums .wrap{position:relative;pointer-events:none}
+#nums h2{max-width:16ch;margin-bottom:56px}#nums h2 em{font-style:normal;color:var(--ac)}
+.ng{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+@media(max-width:760px){.ng{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ng div{border-top:1px solid var(--line);padding-top:18px}
+.ng b{display:block;font:600 clamp(48px,6.4vw,84px)/1 var(--disp);letter-spacing:-.03em}
+.ng b i{font-style:normal;color:var(--ac)}
+.ng span{display:block;margin-top:10px;color:var(--mut);font-size:15px;max-width:24ch}
+.hintd{margin-top:40px;font:500 12px var(--mono);color:var(--mut)}
+</style>
+<canvas id="dots" aria-hidden="true"></canvas>
+<div class="wrap">
+<span class="eb">// impact</span>
+<h2>Numbers from <em>real</em> work, not exercises alone</h2>
+<div class="ng">
+<div><b data-n="5">0</b><span>Power BI dashboards running at a fertility hospital group</span></div>
+<div><b data-n="2" data-s="+">0</b><span>years building reports on real business data</span></div>
+<div><b data-n="10" data-s="+">0</b><span>tables in one Power BI data model</span></div>
+<div><b data-n="10">0</b><span>certificates from Forage, Codebasics, HackerRank and LinkedIn</span></div>
+</div>
+<p class="hintd">Move your cursor through the grid</p>
+</div>
+</section>
+
+<section id="pipe" class="light">
+<style>
+#pipe{position:relative;overflow:hidden}
+#pipe .in{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-block:110px 60px}
+#pipe .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px;margin-bottom:30px}
+.pw{position:relative;aspect-ratio:1200/420;width:100%}
+.pw>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.node{position:absolute;translate:-50% -50%;width:clamp(96px,12vw,150px);text-align:center}
+.node i{display:grid;place-items:center;width:clamp(52px,5vw,68px);height:clamp(52px,5vw,68px);margin:0 auto 10px;border-radius:18px;background:#fff;border:1px solid rgba(20,24,28,.12);box-shadow:0 16px 30px -18px rgba(20,24,28,.5);transition:background .4s,scale .4s}
+.node i svg{position:static;width:26px;height:26px;stroke:var(--lti);fill:none;stroke-width:1.7;transition:stroke .4s}
+.node.on i{background:var(--ac);scale:1.08}.node.on i svg{stroke:#fff}
+.node b{display:block;font:600 clamp(13px,1.2vw,16px) var(--disp)}.node span{display:block;font-size:12.5px;color:var(--ltm)}
+@media(max-width:760px){.pw{aspect-ratio:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}.pw>svg{display:none}.node{position:static;translate:none;width:auto}}
+</style>
+<div class="wrap in">
+<div class="top"><div><span class="eb">// pipeline</span><h2>How I build a report</h2></div><p class="lead">The same pipeline I run in production for a hospital group. Watch the data travel: reliable sources first, then a model, then the dashboard.</p></div>
+<div class="pw" id="pw">
+<svg viewBox="0 0 1200 420" aria-hidden="true"><path id="pth0" d="M60 300 C 170 300 170 120 280 120 S 420 300 520 300 S 660 120 760 120 S 900 300 1000 300 S 1110 160 1150 160" fill="none" stroke="rgba(20,24,28,.12)" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/><path id="pth" d="M60 300 C 170 300 170 120 280 120 S 420 300 520 300 S 660 120 760 120 S 900 300 1000 300 S 1110 160 1150 160" fill="none" stroke="#ff5a36" stroke-width="3" stroke-linecap="round"/><g id="pk"></g></svg>
+</div>
+</div>
+</section>
+
+<section id="work">
+<style>
+#work{padding-block:clamp(90px,10vw,140px) 40px}
+#work .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px;margin-bottom:40px}
+.stack{position:relative}
+.pj{position:sticky;top:96px;margin-bottom:40px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(18px,3vw,36px);transform-origin:50% 0;box-shadow:0 -20px 60px -30px rgba(0,0,0,.6)}
+@media(max-width:860px){.pj{position:relative;top:0;grid-template-columns:minmax(0,1fr)}}
+.viz{position:relative;background:#11161b;border:1px solid var(--line);border-radius:18px;padding:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:auto;gap:10px;overflow:hidden}
+.viz::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.07) 45%,transparent 60%);translate:-100% 0;transition:translate 1s}
+.pj:hover .viz::after{translate:100% 0}
+.viz .k{background:#1a2128;border-radius:10px;padding:10px 12px;font:500 11px var(--mono);color:var(--mut)}
+.viz .k b{display:block;font:600 clamp(15px,1.7vw,22px) var(--disp);color:#fff;margin-top:2px}
+.viz .ch{grid-column:span 2;background:#1a2128;border-radius:12px;aspect-ratio:2/1.15}
+.viz .dn{background:#1a2128;border-radius:12px;display:grid;place-items:center}
+.viz svg{width:100%;height:100%;display:block}
+.viz .tb{grid-column:1/-1;display:grid;gap:6px;background:#1a2128;border-radius:12px;padding:10px 12px}
+.viz .tb div{display:grid;grid-template-columns:70px minmax(0,1fr);gap:10px;align-items:center;font:500 11px var(--mono);color:var(--mut)}
+.viz .tb s{display:block;height:7px;border-radius:4px;background:linear-gradient(90deg,var(--ac),#ff8f72);text-decoration:none;transform-origin:0}
+.pj .n{font:500 13px var(--mono);color:var(--ac)}
+.pj h3{font-size:clamp(24px,2.6vw,34px);margin:10px 0 12px}
+.pj p{color:var(--mut);margin:0 0 14px}
+.pj ul{margin:0 0 18px;padding-left:18px;color:#cfd6dd}.pj li{margin:5px 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tags span{padding:5px 11px;border-radius:999px;border:1px solid var(--line);font-size:13px;color:#cfd6dd}
+</style>
+<div class="wrap">
+<div class="top"><div><span class="eb">// work</span><h2>Selected projects</h2></div><p class="lead">Four reports, from a live hospital system to business case studies. The dashboard previews show each report's layout as an illustration, not the real data.</p></div>
+<div class="stack" id="pjs"></div>
+</div>
+</section>
+
+<section id="exp">
+<style>
+#exp{padding-block:clamp(90px,10vw,140px)}
+#exp .g{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(30px,6vw,80px)}
+@media(max-width:860px){#exp .g{grid-template-columns:minmax(0,1fr)}}
+#exp .side{position:sticky;top:110px;align-self:start}
+@media(max-width:860px){#exp .side{position:static}}
+.tl{position:relative;padding-left:34px}
+.tl::before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.tl .fill{position:absolute;left:8px;top:8px;width:2px;height:0;background:var(--ac);box-shadow:0 0 14px var(--ac)}
+.job{position:relative;margin-bottom:28px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
+.job::before{content:"";position:absolute;left:-34px;top:28px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:2px solid var(--ac)}
+.job .d{font:500 13px var(--mono);color:var(--ac2)}
+.job h3{font-size:clamp(22px,2.2vw,28px);margin:8px 0 2px}
+.job .c{color:var(--mut);margin:0 0 14px}
+.job ul{margin:0;padding-left:18px;color:#cdd4da}.job li{margin:5px 0}
+.edu{margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.edu b{font:600 18px var(--disp)}.edu p{margin:4px 0 0;color:var(--mut)}
+.spot{position:relative;overflow:hidden}
+.spot::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(360px circle at var(--x,-500px) var(--y,-500px),rgba(255,90,54,.14),transparent 60%);opacity:0;transition:opacity .3s}
+.spot:hover::before{opacity:1}
+</style>
+<div class="wrap g">
+<div class="side"><span class="eb">// experience</span><h2>Experience</h2><p class="lead">Two years of hands-on reporting, now running analytics and IT for a fertility hospital group.</p>
+<div class="edu spot"><b>B.Tech, Computer Science</b><p>Chaudhary Charan Singh University · 2018–2022</p></div></div>
+<div class="tl"><span class="fill" id="tlf"></span>
+<div class="job spot"><span class="d">Feb 2025 – present · Hyderabad, on-site</span><h3>IT Executive and Data Analyst</h3><p class="c">Ferty9 Fertility Center · Full-time</p>
+<ul><li>Built 5 Power BI dashboards: all-centres overview, centre-wise, doctor-wise, patient journey and RM performance</li><li>Built an end-to-end healthcare analytics solution: APIs, Power Query, data model, DAX, Power BI Service with row-level security and automated refresh</li><li>Deliver daily, weekly and monthly KPI reports to management</li><li>Run the hospital's IT infrastructure, lead the IT staff and train hospital teams on systems</li><li>Keep data accurate, secure and fast across hospital systems</li></ul></div>
+<div class="job spot"><span class="d">Mar 2024 – Feb 2025 · Remote</span><h3>Data Analyst Intern</h3><p class="c">AtliQ Technologies · Internship</p>
+<ul><li>Built Power BI dashboards and Excel reports on real business case studies</li><li>Business Insights 360 for finance, sales, marketing and supply chain, on a 10+ table model</li><li>Sales analytics in Excel and hotel revenue analysis in Power BI</li><li>Cleaned data in Power Query, wrote DAX KPIs and published to Power BI Service</li></ul></div>
+</div>
+</div>
+</section>
+
+<section id="skills" class="light">
+<style>
+#skills{padding-block:clamp(90px,10vw,140px);overflow:hidden}
+#skills .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,70px);align-items:center}
+@media(max-width:860px){#skills .g{grid-template-columns:minmax(0,1fr)}}
+.sph{position:relative;aspect-ratio:1;max-width:520px;width:100%;margin-inline:auto;touch-action:pan-y;cursor:grab;user-select:none}
+.sph::before{content:"";position:absolute;inset:12%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,rgba(255,90,54,.12) 60%,transparent 70%)}
+.sph span{position:absolute;left:50%;top:50%;padding:7px 13px;border-radius:999px;background:var(--lti);color:#fff;font:600 14px var(--disp);white-space:nowrap;will-change:transform,opacity}
+.sph span.h{background:var(--ac)}
+.sk{display:grid;gap:12px;margin-top:28px}
+.sk div{background:#fff;border:1px solid rgba(20,24,28,.1);border-radius:16px;padding:16px 18px}
+.sk b{font:600 17px var(--disp)}.sk p{margin:4px 0 0;color:var(--ltm);font-size:15px}
+.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:70px}
+@media(max-width:980px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.svc{grid-template-columns:minmax(0,1fr)}}
+.svc div{background:var(--lti);color:var(--ink);border-radius:22px;padding:24px}
+.svc svg{width:30px;height:30px;stroke:var(--ac);fill:none;stroke-width:1.7}
+.svc b{display:block;font:600 19px var(--disp);margin-top:14px}.svc p{margin:6px 0 0;color:var(--mut);font-size:15px}
+.svc .spot::before{background:radial-gradient(300px circle at var(--x,-500px) var(--y,-500px),rgba(255,90,54,.22),transparent 60%)}
+</style>
+<div class="wrap">
+<div class="g">
+<div><span class="eb">// toolkit</span><h2>Skills</h2><p class="lead">Drag the sphere to spin it. The orange tools are the ones I use every day.</p>
+<div class="sk">
+<div><b>Visualisation</b><p>Power BI, Tableau, Excel dashboards, dashboard design</p></div>
+<div><b>Data and SQL</b><p>SQL, MySQL, Power Query, data modeling, DAX, row-level security</p></div>
+<div><b>Python and analysis</b><p>Python, pandas, statistics, data cleaning, KPI design</p></div>
+</div></div>
+<div class="sph" id="sph" aria-label="Skills: Power BI, SQL, Python, pandas, Excel, Tableau, DAX, Power Query and more"></div>
+</div>
+<div class="svc" id="svc"></div>
+</div>
+</section>
+
+<section id="certs">
+<style>
+#certs{padding-block:clamp(90px,10vw,140px)}
+#certs .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px;margin-bottom:40px}
+.cg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:760px){.cg{grid-template-columns:minmax(0,1fr)}}
+.ce{display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;transition:border-color .3s,translate .3s}
+.ce:hover{border-color:rgba(255,90,54,.5);translate:0 -3px}
+.ce i{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:12px;background:var(--bg2);border:1px solid var(--line);font:600 13px var(--disp);color:var(--ac2);font-style:normal}
+.ce b{display:block;font-weight:600}.ce span{color:var(--mut);font-size:14px}
+</style>
+<div class="wrap">
+<div class="top"><div><span class="eb">// learning</span><h2>Certificates</h2></div><p class="lead">Job simulations from global firms and structured courses in SQL, Python, Power BI and Excel.</p></div>
+<div class="cg" id="cg"></div>
+</div>
+</section>
+
+<section id="contact" class="light">
+<style>
+#contact{padding-block:clamp(90px,10vw,140px)}
+#contact .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,80px)}
+@media(max-width:860px){#contact .g{grid-template-columns:minmax(0,1fr)}}
+#contact h2{font-size:clamp(44px,6.6vw,88px)}#contact h2 em{font-style:normal;color:var(--ac)}
+.cl{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:12px}
+.cl a{display:flex;gap:14px;align-items:center;text-decoration:none;background:#fff;border:1px solid rgba(20,24,28,.1);border-radius:16px;padding:14px 18px;transition:border-color .3s,translate .3s}
+.cl a:hover{border-color:var(--ac);translate:6px 0}
+.cl svg{flex:none;width:24px;height:24px;stroke:var(--ac);fill:none;stroke-width:1.7}
+.cl small{display:block;font-size:13px;color:var(--ltm)}.cl strong{display:block;overflow-wrap:anywhere}
+form{display:grid;gap:14px;background:#fff;border:1px solid rgba(20,24,28,.1);border-radius:24px;padding:clamp(22px,3.4vw,36px);box-shadow:0 30px 60px -30px rgba(20,24,28,.35)}
+label{display:grid;gap:6px;font-size:14px;color:var(--ltm)}
+input,textarea{font:16px "Inter",sans-serif;color:var(--lti);background:var(--lt);border:1px solid rgba(20,24,28,.12);border-radius:12px;padding:12px 14px;min-height:50px;width:100%;transition:border-color .2s,box-shadow .2s}
+input:focus,textarea:focus{border-color:var(--ac);box-shadow:0 0 0 4px rgba(255,90,54,.15);outline:none}
+textarea{min-height:120px;resize:vertical}
+#fm{margin:0;font-weight:600;color:var(--ac)}#fm a{color:var(--ac)}
+#cf .btn{color:#fff}
+</style>
+<div class="wrap g">
+<div><span class="eb">// contact</span><h2>Let's work <em>together</em></h2><p class="lead">Need a dashboard, a cleaner report or someone to own your data? Send a message and I'll reply by email, or connect with me on LinkedIn.</p>
+<ul class="cl">
+<li><a href="https://www.linkedin.com/in/mohammedquamaruddin" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg><span><small>LinkedIn</small><strong>linkedin.com/in/mohammedquamaruddin</strong></span></a></li>
+<li><a href="mailto:quamaruddin1996@gmail.com"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span><small>Email</small><strong>quamaruddin1996@gmail.com</strong></span></a></li>
+</ul></div>
+<form id="cf" novalidate>
+<label>Your name<input id="cn" autocomplete="name" required></label>
+<label>Company or role (optional)<input id="cc" autocomplete="organization"></label>
+<label>What do you need?<textarea id="cm" placeholder="e.g. A Power BI dashboard for our monthly sales report"></textarea></label>
+<button class="btn p mag" type="submit">Send by email</button>
+<p id="fm" role="status" aria-live="polite"></p>
+</form>
+</div>
+</section>
+</main>
+
+<footer>
+<style>
+footer{padding-block:60px 34px;overflow:hidden}
+.bigt{font:700 clamp(54px,13.5vw,210px)/.9 var(--disp);letter-spacing:-.05em;white-space:nowrap;color:var(--ink);margin:0}
+
+.fl{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between;margin-top:30px;padding-top:20px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+</style>
+<div class="wrap"><p class="bigt" id="big">Let's talk data</p><div class="fl"><span>Mohammed Quamaruddin · Data Analyst · Hyderabad, Telangana</span><a href="https://www.linkedin.com/in/mohammedquamaruddin" target="_blank" rel="noopener">LinkedIn ↗</a><a href="mailto:quamaruddin1996@gmail.com">quamaruddin1996@gmail.com</a><a href="#top">Back to top ↑</a></div></div>
+</footer>
+
+<script>
+{
+const PHOTO=''; // put a photo file name here, e.g. 'me.webp', to replace the MQ initials
+if(PHOTO){const im=new Image();im.src=PHOTO;im.alt='Mohammed Quamaruddin';document.getElementById('av').append(im);}
+
+const T=['Power BI','SQL','Python','pandas','Excel','Tableau','DAX','Power Query','Statistics','Data modeling'];
+const row=a=>{const h=a.map(x=>`<span>${x}</span>`).join('');return h+h+h;};
+document.getElementById('mq1').innerHTML=row(T);document.getElementById('mq2').innerHTML=row(['Dashboards','KPIs','Healthcare analytics','Reporting','Data cleaning','Insights']);
+
+const ST=[['APIs and sources','REST APIs, MySQL, Excel','<path d="M4 7h16M4 12h16M4 17h10"/>',60,300],['Power Query','Clean and transform','<path d="M4 5h16l-6 7v6l-4 2v-8z"/>',280,120],['Data model','Snowflake schema','<rect x="9" y="9" width="6" height="6"/><rect x="2" y="2" width="5" height="5"/><rect x="17" y="2" width="5" height="5"/><rect x="2" y="17" width="5" height="5"/><rect x="17" y="17" width="5" height="5"/><path d="M7 7l2 2M17 7l-2 2M7 17l2-2M17 17l-2-2"/>',520,300],['DAX','KPIs and measures','<path d="M5 19L12 5l7 14M8 13h8"/>',760,120],['Power BI','Interactive dashboards','<path d="M5 20V12M10 20V8M15 20V4M20 20v-6"/>',1000,300],['Power BI Service','Security, auto refresh','<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>',1150,160]];
+document.getElementById('pw').insertAdjacentHTML('beforeend',ST.map(s=>`<div class="node" style="left:${s[3]/12}%;top:${s[4]/4.2}%"><i><svg viewBox="0 0 24 24" aria-hidden="true">${s[2]}</svg></i><b>${s[0]}</b><span>${s[1]}</span></div>`).join(''));
+
+const bars=(v,c)=>{const w=100/v.length;return v.map((y,i)=>`<rect class="gb" x="${(i*w+w*.18).toFixed(1)}" y="${56-y}" width="${(w*.64).toFixed(1)}" height="${y}" rx="1.2" fill="${i===c?'#ff5a36':'#4b5866'}"/>`).join('')};
+const line=v=>{const w=100/(v.length-1);return `<path class="gl2" d="M${v.map((y,i)=>`${(i*w).toFixed(1)},${(56-y).toFixed(1)}`).join(' L')}" fill="none" stroke="#ff5a36" stroke-width="1.6" vector-effect="non-scaling-stroke"/>`};
+const area=v=>{const w=100/(v.length-1);return `<path class="ga" d="M0,56 L${v.map((y,i)=>`${(i*w).toFixed(1)},${(56-y).toFixed(1)}`).join(' L')} L100,56Z" fill="url(#gr)" opacity=".5"/>`};
+const grid=`<defs><linearGradient id="gr" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ff5a36"/><stop offset="1" stop-color="#ff5a36" stop-opacity="0"/></linearGradient></defs>`+[14,28,42].map(y=>`<line x1="0" x2="100" y1="${y}" y2="${y}" stroke="rgba(255,255,255,.06)" stroke-width=".4"/>`).join('');
+const donut=p=>`<svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="15.9" fill="none" stroke="#2a333c" stroke-width="5"/><circle class="dnr" data-p="${p}" cx="21" cy="21" r="15.9" fill="none" stroke="#ff5a36" stroke-width="5" stroke-linecap="round" transform="rotate(-90 21 21)"/><text x="21" y="23.5" text-anchor="middle" font-size="7" font-family="Sora" font-weight="600" fill="#fff" class="dnt" data-p="${p}">0%</text></svg>`;
+const tb=r=>`<div class="tb">${r.map(x=>`<div>${x[0]}<s style="width:${x[1]}%"></s></div>`).join('')}</div>`;
+const PJ=[
+ {t:'Healthcare Analytics and Performance Intelligence Platform',y:'Jun – Aug 2026 · Ferty9',d:'One reporting solution that brings patients, appointments, revenue, doctor performance and operational KPIs together from several hospital systems.',l:['Pulled data from REST APIs and cleaned it in Power Query','Designed a snowflake data model and wrote the KPI measures in DAX','Built doctor-performance and patient-journey dashboards','Set up row-level security, the gateway and automated refresh'],g:['Power BI','DAX','Power Query','MySQL','REST APIs','RLS'],k:[['CENTRES','All'],['VIEW','Doctor'],['REFRESH','Auto']],c:()=>area([14,20,18,26,30,27,36,40,38,46])+line([14,20,18,26,30,27,36,40,38,46]),dn:72,tb:[['Doctor A',86],['Doctor B',70],['Doctor C',58]]},
+ {t:'Business Insights 360',y:'AtliQ Technologies',d:'A Power BI report for finance, sales, marketing, supply chain and the executive team, built for drill-down.',l:['Built a data model with more than 10 tables','Wrote basic and complex DAX measures','Added bookmarks for easy navigation','Published to Power BI Service and refined it with stakeholder feedback'],g:['Power BI','DAX','Data modeling','Power Query'],k:[['VIEWS','5'],['TABLES','10+'],['USERS','Execs']],c:()=>bars([22,34,18,40,30,46,26,38,32,44],5),dn:58,tb:[['Finance',78],['Sales',90],['Supply',64]]},
+ {t:'Hospitality Revenue Analysis',y:'Power BI case study',d:'A revenue analysis for a hotel group, looking for ways to grow revenue.',l:['Defined and analysed the key hospitality metrics','Built calculated columns, filters, KPIs and dynamic tooltips','Found dynamic-pricing opportunities for leisure hotels','Presented the insights for business decisions'],g:['Power BI','DAX','KPI design'],k:[['FOCUS','Revenue'],['LENS','Pricing'],['TYPE','Leisure']],c:()=>area([16,22,18,30,24,36,30,42,34,46,40])+line([16,22,18,30,24,36,30,42,34,46,40]),dn:64,tb:[['Weekend',88],['Weekday',54],['Leisure',76]]},
+ {t:'Sales Analytics (FMCG)',y:'Excel case study',d:'An Excel sales report that shows customer performance and where the business could expand.',l:['Organised sales data with pivot tables','Cleaned and shaped it with Power Query','Used DAX calculations and conditional formatting','Tracked the key sales KPIs in one clean layout'],g:['Excel','Pivot tables','Power Query','DAX'],k:[['TOOL','Excel'],['KPIS','Sales'],['GOAL','Growth']],c:()=>bars([46,42,38,34,30,26,22,18,15,12],0),dn:81,tb:[['Top 5',92],['Mid',61],['Tail',30]]}
+];
+document.getElementById('pjs').innerHTML=PJ.map((p,i)=>`<article class="pj"><div class="viz" aria-hidden="true">${p.k.map(k=>`<div class="k">${k[0]}<b>${k[1]}</b></div>`).join('')}<div class="ch"><svg viewBox="0 -2 100 60" preserveAspectRatio="none">${grid}${p.c()}</svg></div><div class="dn">${donut(p.dn)}</div>${tb(p.tb)}</div><div><span class="n">0${i+1} / 04</span><h3>${p.t}</h3><p>${p.y} · ${p.d}</p><ul>${p.l.map(x=>`<li>${x}</li>`).join('')}</ul><div class="tags">${p.g.map(x=>`<span>${x}</span>`).join('')}</div></div></article>`).join('');
+
+const SV=[['Power BI dashboards','From raw sources to a published, secure report with automated refresh.','<path d="M5 20V12M10 20V8M15 20V4M20 20v-6"/>'],['SQL analysis','Queries that answer business questions straight from your database.','<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/>'],['Excel reporting','Pivot-table reports, Power Query clean-up and KPI tracking.','<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 4v16"/>'],['Healthcare analytics','Patient journey, doctor performance and centre KPIs on live hospital data.','<path d="M3 12h4l2-5 4 10 2-5h6"/>']];
+document.getElementById('svc').innerHTML=SV.map(s=>`<div class="spot"><svg viewBox="0 0 24 24" aria-hidden="true">${s[2]}</svg><b>${s[0]}</b><p>${s[1]}</p></div>`).join('');
+
+const CE=[['SQL (Basic)','HackerRank · 2026','HR'],['Quantium Data Analytics Job Simulation','Forage · 2024','QU'],['PwC Switzerland Power BI Job Simulation','Forage · 2024','PwC'],['Accenture Data Analytics and Visualization Job Simulation','Forage · 2024','AC'],['Tata Data Visualisation Job Simulation','Forage · 2024','TA'],['Python for Beginner and Intermediate Learners','Codebasics · 2024','PY'],['SQL Beginner to Advanced for Data Professionals','Codebasics · 2024','SQL'],['Learning Data Analytics 1: Foundations','LinkedIn · 2024','LI'],['Power BI Data Analytics for All Levels 2.0','Codebasics','BI'],['Excel: Mother of Business Intelligence','Codebasics · 2023','XL']];
+document.getElementById('cg').innerHTML=CE.map(c=>`<div class="ce spot"><i>${c[2]}</i><div><b>${c[0]}</b><span>${c[1]}</span></div></div>`).join('');
+
+document.getElementById('cf').addEventListener('submit',e=>{e.preventDefault();const m=document.getElementById('fm'),n=document.getElementById('cn').value.trim();
+ if(!n){m.textContent='Please add your name.';return;}
+ const c=document.getElementById('cc').value.trim(),msg=document.getElementById('cm').value.trim();
+ const a=document.createElement('a');a.href='mailto:quamaruddin1996@gmail.com?subject='+encodeURIComponent('Portfolio enquiry from '+n)+'&body='+encodeURIComponent(`Hello Mohammed,\n\nI'm ${n}${c?' from '+c:''}. ${msg}`);a.textContent='Open your email app to send it';
+ m.textContent='';m.append(`Thanks, ${n}. `,a,'. If it does not open, write to quamaruddin1996@gmail.com.');});
+
+/* spotlight cards */
+document.addEventListener('pointermove',e=>{const s=e.target.closest&&e.target.closest('.spot');if(!s)return;const b=s.getBoundingClientRect();s.style.setProperty('--x',e.clientX-b.left+'px');s.style.setProperty('--y',e.clientY-b.top+'px');},{passive:true});
+
+/* 3D skills sphere */
+const SK=[['Power BI',1],['SQL',1],['Excel',1],['DAX',1],['Power Query',1],['Python',0],['pandas',0],['Tableau',0],['MySQL',1],['Statistics',0],['Data modeling',1],['KPI design',0],['Data cleaning',0],['Row-level security',0],['Pivot tables',0],['REST APIs',0],['Dashboards',1],['Reporting',1],['Healthcare analytics',0],['Power BI Service',0],['Snowflake schema',0],['IT operations',0]];
+const sph=document.getElementById('sph');
+const els=SK.map(s=>{const e=document.createElement('span');e.textContent=s[0];if(s[1])e.className='h';sph.append(e);return e;});
+const pts=SK.map((_,i)=>{const y=1-(i/(SK.length-1))*2,r=Math.sqrt(1-y*y),th=i*2.39996;return[Math.cos(th)*r,y,Math.sin(th)*r];});
+let ax=.3,ay=0,vx=.0025,vy=.004,drag=false,lx=0,ly=0,sv=false;
+const RMs=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function sphere(){const R=sph.clientWidth*.4,ca=Math.cos(ax),sa=Math.sin(ax),cb=Math.cos(ay),sb=Math.sin(ay);
+ pts.forEach((p,i)=>{let[x,y,z]=p;let x1=x*cb+z*sb,z1=-x*sb+z*cb;let y1=y*ca-z1*sa,z2=y*sa+z1*ca;const s=.62+(z2+1)*.28;
+  els[i].style.transform=`translate(-50%,-50%) translate3d(${(x1*R).toFixed(1)}px,${(y1*R).toFixed(1)}px,0) scale(${s.toFixed(3)})`;els[i].style.opacity=(.3+(z2+1)*.35).toFixed(2);els[i].style.zIndex=Math.round((z2+1)*50);});}
+function sloop(){if(sv){if(!drag&&!RMs){ay+=vy;ax+=vx;vy+=(.004-vy)*.02;vx+=(.0025-vx)*.02;}sphere();}requestAnimationFrame(sloop);}
+sphere();requestAnimationFrame(sloop);
+new IntersectionObserver(e=>{sv=e[0].isIntersecting},{}).observe(sph);
+sph.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;ly=e.clientY;sph.setPointerCapture(e.pointerId);sph.style.cursor='grabbing';});
+sph.addEventListener('pointermove',e=>{if(!drag)return;vy=(e.clientX-lx)*.006;vx=(e.clientY-ly)*.006;ay+=vy;ax+=vx;lx=e.clientX;ly=e.clientY;});
+const up=()=>{drag=false;sph.style.cursor='';};sph.addEventListener('pointerup',up);sph.addEventListener('pointercancel',up);
+
+/* interactive dot grid with springs */
+const dc=document.getElementById('dots'),dx=dc.getContext('2d');let D=[],dw=0,dh=0,dpr=1,mxp=-999,myp=-999,dvis=false;
+function dsize(){dpr=Math.min(devicePixelRatio,2);dw=dc.clientWidth;dh=dc.clientHeight;dc.width=dw*dpr;dc.height=dh*dpr;D=[];const g=dw<600?26:32;for(let y=g/2;y<dh;y+=g)for(let x=g/2;x<dw;x+=g)D.push({ox:x,oy:y,x,y,vx:0,vy:0,h:0});}
+new ResizeObserver(dsize).observe(dc);dsize();
+dc.parentElement.addEventListener('pointermove',e=>{const b=dc.getBoundingClientRect();mxp=e.clientX-b.left;myp=e.clientY-b.top;},{passive:true});
+dc.parentElement.addEventListener('pointerleave',()=>{mxp=myp=-999;});
+new IntersectionObserver(e=>{dvis=e[0].isIntersecting},{}).observe(dc);
+let dt0=0;
+function dloop(t){requestAnimationFrame(dloop);if(!dvis)return;const w=t*.001;dx.setTransform(dpr,0,0,dpr,0,0);dx.clearRect(0,0,dw,dh);
+ for(const p of D){const ddx=p.x-mxp,ddy=p.y-myp,d2=ddx*ddx+ddy*ddy;if(d2<16000&&!RMs){const d=Math.sqrt(d2)||1,f=(1-d/126)*2.2;p.vx+=ddx/d*f;p.vy+=ddy/d*f;p.h=Math.min(1,p.h+.15);}
+  p.vx+=(p.ox-p.x)*.06;p.vy+=(p.oy-p.y)*.06;p.vx*=.84;p.vy*=.84;p.x+=p.vx;p.y+=p.vy;p.h*=.96;
+  const wave=RMs?0:(Math.sin(p.ox*.012+w*1.2)*Math.cos(p.oy*.015-w)*.5+.5)*.25;const a=.12+wave+p.h*.88;
+  dx.fillStyle=p.h>.05?`rgba(255,${90+Math.round((1-p.h)*120)},${54+Math.round((1-p.h)*150)},${a})`:`rgba(238,241,244,${a})`;dx.beginPath();dx.arc(p.x,p.y,1.4+p.h*2.4,0,6.283);dx.fill();}}
+requestAnimationFrame(dloop);
+}
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrambleTextPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/DrawSVGPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/MotionPathPlugin.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
+<script>
+{
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,fine=matchMedia('(hover:hover)').matches;
+const pre=document.getElementById('pre'),pp=document.getElementById('pp'),pb=document.getElementById('pb');let v=0,done=false;
+const tick=setInterval(()=>{v=Math.min(v+Math.random()*13,window.__glReady?100:90);pp.textContent=Math.floor(v);pb.style.width=v+'%';if(v>=100)fin();},90);
+function fin(){if(done)return;done=true;clearInterval(tick);pp.textContent='100';setTimeout(()=>{pre.classList.add('done');window.__heroIn&&window.__heroIn();setTimeout(()=>{pre.style.display='none'},1200)},200);}
+setTimeout(()=>{window.__glReady=true},5000);
+const nav=document.getElementById('nav');let ly=0;
+addEventListener('scroll',()=>{const y=scrollY;nav.classList.toggle('solid',y>40);nav.classList.toggle('hide',y>ly&&y>500);ly=y;},{passive:true});
+if(!window.gsap){window.__heroIn=()=>{};document.querySelectorAll('[data-n]').forEach(b=>b.innerHTML=b.dataset.n+(b.dataset.s||''));}
+else{
+gsap.registerPlugin(ScrollTrigger,...[window.SplitText,window.ScrambleTextPlugin,window.DrawSVGPlugin,window.MotionPathPlugin].filter(Boolean));
+let lenis=null;
+if(window.Lenis&&!RM){lenis=new Lenis({lerp:.09});window.__lenis=lenis;lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+ document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();lenis.scrollTo(t,{offset:-70});}}));}
+gsap.to('#sbar',{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:true}});
+/* cursor */
+if(fine&&!RM){const cd=document.getElementById('cd'),cr=document.getElementById('cr'),cl=document.getElementById('cl');
+ const qx=gsap.quickTo(cr,'x',{duration:.45,ease:'power3'}),qy=gsap.quickTo(cr,'y',{duration:.45,ease:'power3'});
+ addEventListener('pointermove',e=>{gsap.set(cd,{x:e.clientX,y:e.clientY});qx(e.clientX);qy(e.clientY);const t=e.target.closest?e.target:null;
+  const lab=!t?'':t.closest('.pj')?'View':t.closest('#sph')?'Drag':t.closest('#gl')?'Explore':'';cr.classList.toggle('big',!!lab);cl.textContent=lab;},{passive:true});
+ document.querySelectorAll('.mag').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();gsap.to(b,{x:(e.clientX-r.left-r.width/2)*.3,y:(e.clientY-r.top-r.height/2)*.4,duration:.4});});b.addEventListener('pointerleave',()=>gsap.to(b,{x:0,y:0,duration:.7,ease:'elastic.out(1,.4)'}));});
+}else document.getElementById('cur').style.display='none';
+/* marquees: speed reacts to scroll velocity */
+const m1=gsap.to('#mq1',{xPercent:-33.333,duration:30,ease:'none',repeat:-1}),m2=gsap.fromTo('#mq2',{xPercent:-33.333},{xPercent:0,duration:30,ease:'none',repeat:-1});
+if(!RM)ScrollTrigger.create({onUpdate:s=>{const k=1+Math.min(5,Math.abs(s.getVelocity())/300);gsap.to([m1,m2],{timeScale:k*(s.direction),duration:.3,overwrite:true});gsap.to([m1,m2],{timeScale:s.direction,duration:1,delay:.3});}});
+else{m1.pause();m2.pause();}
+const SPLIT=!!window.SplitText;
+if(!RM){
+ /* hero intro */
+ const tl=gsap.timeline({paused:true});
+ if(SPLIT){const hs=SplitText.create('#h1',{type:'words,chars',mask:'words'});tl.from(hs.chars,{yPercent:120,rotate:8,duration:1,stagger:.022,ease:'power4.out'});}
+ tl.from('#hero .who,#hero .lead,#hero .cta',{y:30,opacity:0,duration:.9,stagger:.08,ease:'power3.out'},'-=.6').from('.chip',{scale:.6,opacity:0,duration:.8,stagger:.12,ease:'back.out(2)'},'-=.6');
+ window.__heroIn=()=>{tl.play();cycle();};
+ const W=['decisions','dashboards','insights','growth'];let wi=0;
+ function cycle(){if(!window.ScrambleTextPlugin)return;gsap.delayedCall(2.6,()=>{wi=(wi+1)%W.length;gsap.to('#sw',{duration:1.1,scrambleText:{text:W[wi],chars:'01%#$▮▯',speed:.6},onComplete:cycle});});}
+ document.querySelectorAll('.chip').forEach((c,i)=>gsap.to(c,{y:i%2?14:-14,duration:2.6+i*.4,repeat:-1,yoyo:true,ease:'sine.inOut'}));
+ addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;document.querySelectorAll('.chip').forEach((c,i)=>gsap.to(c,{x:x*(30+i*18),duration:1}));},{passive:true});
+ /* section headings */
+ document.querySelectorAll('h2').forEach(h=>{if(SPLIT){const s=SplitText.create(h,{type:'words,chars',mask:'words'});gsap.from(s.chars,{yPercent:110,duration:.9,stagger:.015,ease:'power4.out',scrollTrigger:{trigger:h,start:'top 85%'}});}});
+ document.querySelectorAll('.eb').forEach(e=>{const t=e.textContent;ScrollTrigger.create({trigger:e,start:'top 90%',once:true,onEnter:()=>window.ScrambleTextPlugin&&gsap.to(e,{duration:1,scrambleText:{text:t,chars:'01/<>_'}})});});
+ gsap.utils.toArray('.lead,.ce,.job,.edu,.cl li,#cf,.sk div,.svc div,.ng div').forEach(el=>gsap.from(el,{y:40,opacity:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 92%'}}));
+ /* pipeline: draw path, light nodes, run packets */
+ const nodes=[...document.querySelectorAll('.node')],pk=document.getElementById('pk');
+ if(window.MotionPathPlugin&&innerWidth>760){
+  for(let i=0;i<7;i++){const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('r',i%3?5:7);c.setAttribute('fill',i%3?'#ffb199':'#ff5a36');pk.append(c);
+   gsap.to(c,{motionPath:{path:'#pth',align:'#pth',alignOrigin:[.5,.5]},duration:4.5,repeat:-1,ease:'none',delay:i*.64});}
+  gsap.set('#pk',{opacity:0});
+  const pt=gsap.timeline({scrollTrigger:{trigger:'#pipe',start:'top top',end:'+=120%',pin:true,scrub:1}});
+  pt.from('#pth',{drawSVG:'0%',ease:'none',duration:1,onUpdate(){const p=this.progress();nodes.forEach((n,i)=>n.classList.toggle('on',p>=[0,.2,.4,.6,.8,.97][i]));}}).to('#pk',{opacity:1,duration:.15},.9);
+  nodes.forEach((n,i)=>gsap.from(n,{scale:.4,opacity:0,duration:.6,ease:'back.out(2)',scrollTrigger:{trigger:'#pw',start:'top 85%'},delay:i*.08}));
+ }else nodes.forEach(n=>n.classList.add('on'));
+ /* stacked project cards */
+ const cards=gsap.utils.toArray('.pj');
+ if(innerWidth>860)cards.forEach((c,i)=>{if(i<cards.length-1)gsap.to(c,{scale:.92-0.0*i,opacity:.55,filter:'blur(2px)',ease:'none',scrollTrigger:{trigger:cards[i+1],start:'top 90%',end:'top 96px',scrub:true}});});
+ cards.forEach(c=>{const st={trigger:c,start:'top 75%'};
+  gsap.from(c.querySelectorAll('.gb'),{scaleY:0,transformOrigin:'50% 100%',duration:1,stagger:.05,ease:'power3.out',scrollTrigger:st});
+  if(window.DrawSVGPlugin)gsap.from(c.querySelectorAll('.gl2'),{drawSVG:'0%',duration:1.6,ease:'power2.inOut',scrollTrigger:st});
+  gsap.from(c.querySelectorAll('.ga'),{opacity:0,duration:1.4,scrollTrigger:st});
+  gsap.from(c.querySelectorAll('.tb s'),{scaleX:0,duration:1.2,stagger:.12,ease:'power3.out',scrollTrigger:st});
+  c.querySelectorAll('.dnr').forEach(r=>{const p=+r.dataset.p,txt=c.querySelector('.dnt'),o={v:0};if(window.DrawSVGPlugin)gsap.fromTo(r,{drawSVG:'0%'},{drawSVG:`0% ${p}%`,duration:1.6,ease:'power3.out',scrollTrigger:st});gsap.to(o,{v:p,duration:1.6,ease:'power3.out',scrollTrigger:st,onUpdate:()=>txt.textContent=Math.round(o.v)+'%'});});
+  const vz=c.querySelector('.viz');if(fine)c.addEventListener('pointermove',e=>{const b=vz.getBoundingClientRect();gsap.to(vz,{rotateY:((e.clientX-b.left)/b.width-.5)*10,rotateX:-((e.clientY-b.top)/b.height-.5)*8,transformPerspective:900,duration:.5});});c.addEventListener('pointerleave',()=>gsap.to(vz,{rotateX:0,rotateY:0,duration:.8}));});
+ gsap.to('#tlf',{height:'calc(100% - 16px)',ease:'none',scrollTrigger:{trigger:'.tl',start:'top 70%',end:'bottom 60%',scrub:true}});
+ /* footer: big text wave */
+ if(SPLIT){const bs=SplitText.create('#big',{type:'chars'});gsap.from(bs.chars,{yPercent:100,opacity:0,stagger:.03,duration:1,ease:'power4.out',scrollTrigger:{trigger:'#big',start:'top 95%'}});}
+ /* light sections reveal with a rounded clip */
+ gsap.utils.toArray('.light').forEach(s=>gsap.fromTo(s,{clipPath:'inset(6% 4% 0 4% round 40px)'},{clipPath:'inset(0% 0% 0 0% round 0px)',ease:'none',scrollTrigger:{trigger:s,start:'top bottom',end:'top 30%',scrub:true}}));
+}else{window.__heroIn=()=>{};document.querySelectorAll('.node').forEach(n=>n.classList.add('on'));document.querySelectorAll('.dnt').forEach(t=>t.textContent=t.dataset.p+'%');document.querySelectorAll('.dnr').forEach(r=>{r.setAttribute('stroke-dasharray',`${r.dataset.p} 100`);r.setAttribute('pathLength','100');});}
+document.querySelectorAll('[data-n]').forEach(b=>{const n=+b.dataset.n,s=b.dataset.s||'';const o={v:0};const set=()=>b.innerHTML=Math.round(o.v)+(s?`<i>${s}</i>`:'');if(RM){o.v=n;set();return;}ScrollTrigger.create({trigger:b,start:'top 90%',once:true,onEnter:()=>gsap.to(o,{v:n,duration:1.8,ease:'power2.out',onUpdate:set})});});
+}
+}
+</script>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+const cv=document.getElementById('gl');
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,mob=innerWidth<=860;
+let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});}catch(e){window.__glReady=true;throw e;}
+R.setPixelRatio(Math.min(devicePixelRatio,mob?1.5:2));R.setClearColor(0x0f1215);R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
+R.shadowMap.enabled=!mob;R.shadowMap.type=THREE.PCFSoftShadowMap;
+const S=new THREE.Scene();S.fog=new THREE.Fog(0x0f1215,24,56);
+const cam=new THREE.PerspectiveCamera(36,1,.1,200);
+S.add(new THREE.HemisphereLight(0xcfd8e2,0x15100e,.8));
+const key=new THREE.DirectionalLight(0xffffff,2.2);key.position.set(-10,22,14);key.castShadow=!mob;key.shadow.mapSize.set(2048,2048);Object.assign(key.shadow.camera,{left:-20,right:20,top:20,bottom:-20,near:1,far:70});S.add(key);
+const rim=new THREE.PointLight(0xff5a36,80,40,1.6);rim.position.set(8,6,-6);S.add(rim);
+const N=mob?14:22,G=.82,half=(N-1)*G/2,CNT=N*N;
+const geo=new THREE.BoxGeometry(.66,1,.66);geo.translate(0,.5,0);
+const M=new THREE.InstancedMesh(geo,new THREE.MeshStandardMaterial({roughness:.35,metalness:.2}),CNT);M.castShadow=M.receiveShadow=!mob;S.add(M);
+const capG=new THREE.PlaneGeometry(.66,.66);capG.rotateX(-Math.PI/2);
+const CAP=new THREE.InstancedMesh(capG,new THREE.MeshBasicMaterial({toneMapped:false}),CNT);S.add(CAP);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(120,120),new THREE.MeshStandardMaterial({color:0x12161a,roughness:.85,metalness:.1}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;S.add(floor);
+const grid=new THREE.GridHelper(N*G+4,N+5,0x2a323a,0x1d232a);grid.position.y=.002;S.add(grid);
+/* scanning ring on the floor */
+const ring=new THREE.Mesh(new THREE.RingGeometry(.96,1,96),new THREE.MeshBasicMaterial({color:0xff5a36,transparent:true,opacity:.6,toneMapped:false,side:THREE.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.position.y=.01;S.add(ring);
+const srt=[];for(let i=0;i<N;i++)for(let j=0;j<N;j++)srt.push(.25+(i/(N-1))*1.8+(j/(N-1))*3.6);
+const nz=(x,z,t)=>Math.sin(x*.55+t*.9)*Math.cos(z*.45-t*.7)+Math.sin((x+z)*.3+t*.5)*.6+Math.sin(x*1.3-z*.8+t*1.4)*.25;
+const d=new THREE.Object3D(),col=new THREE.Color(),cA=new THREE.Color(0x3a4550),cB=new THREE.Color(0xff5a36),cC=new THREE.Color(0xffd2c4),glow=new THREE.Color();
+const pts=[];for(let k=0;k<=48;k++)pts.push(new THREE.Vector3());
+const lineGeo=new THREE.BufferGeometry().setFromPoints(pts);
+const trend=new THREE.Line(lineGeo,new THREE.LineBasicMaterial({color:new THREE.Color(2.2,.9,.55),transparent:true,toneMapped:false}));S.add(trend);
+const dots=new THREE.Points(new THREE.BufferGeometry().setFromPoints(pts.filter((_,k)=>k%6===0)),new THREE.PointsMaterial({color:new THREE.Color(3,3,3),size:.2,toneMapped:false}));S.add(dots);
+const PN=mob?220:520,pg=new THREE.BufferGeometry(),pa=new Float32Array(PN*3),ps=new Float32Array(PN);
+for(let k=0;k<PN;k++){pa[k*3]=(Math.random()-.5)*N*G;pa[k*3+1]=Math.random()*10;pa[k*3+2]=(Math.random()-.5)*N*G;ps[k]=.4+Math.random()*1.2;}
+pg.setAttribute('position',new THREE.BufferAttribute(pa,3));
+const P=new THREE.Points(pg,new THREE.PointsMaterial({color:new THREE.Color(1.6,.6,.4),size:.07,transparent:true,opacity:.8,depthWrite:false,toneMapped:false}));S.add(P);
+const comp=new EffectComposer(R);comp.addPass(new RenderPass(S,cam));
+const bloom=new UnrealBloomPass(new THREE.Vector2(256,256),.75,.55,.9);comp.addPass(bloom);comp.addPass(new OutputPass());
+function size(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);comp.setSize(w,h);cam.aspect=w/h;if(innerWidth>860)cam.setViewOffset(w,h,-w*.2,0,w,h);else cam.clearViewOffset();cam.updateProjectionMatrix();}
+new ResizeObserver(size).observe(cv);size();
+let mx=0,my=0,sp=0,vis=true;
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;},{passive:true});
+addEventListener('scroll',()=>{sp=Math.min(1,Math.max(0,scrollY/(innerHeight*.75)));},{passive:true});
+new IntersectionObserver(e=>{vis=e[0].isIntersecting},{threshold:0}).observe(cv);
+const clk=new THREE.Clock();let t=RM?3:0,shown=RM?1:0,cx=0,cy=0;
+function frame(){
+ const dt=Math.min(clk.getDelta(),.05);if(!RM)t+=dt;shown=Math.min(1,shown+dt*.55);
+ const ease=1-Math.pow(1-shown,3),s=sp*sp*(3-2*sp);
+ const sr=((t*.35)%1)*half*1.9;ring.scale.setScalar(Math.max(.01,sr));ring.material.opacity=.7*(1-sr/(half*1.9))*(1-s);
+ let k=0;const yl=[];
+ for(let i=0;i<N;i++)for(let j=0;j<N;j++){
+  const x=(j-(N-1)/2)*G,z=(i-(N-1)/2)*G,rr=Math.hypot(x,z);
+  const r=1.3+nz(j,i,t)*1.05+Math.exp(-((x-mx*8)**2+(z-my*8)**2)/6)*1.8*(1-s)+Math.exp(-((rr-sr)**2)*2)*.5*(1-s);
+  const grow=Math.min(1,Math.max(0,shown*2.2-(rr/half)*.9));
+  const h=Math.max(.04,(r*(1-s)+srt[k]*s))*ease*grow;
+  d.position.set(x,0,z);d.scale.set(1,Math.max(.02,h),1);d.updateMatrix();M.setMatrixAt(k,d.matrix);
+  d.position.set(x,Math.max(.02,h)+.003,z);d.scale.set(1,1,1);d.updateMatrix();CAP.setMatrixAt(k,d.matrix);
+  const q=Math.min(1,h/4.2);col.copy(cA).lerp(cB,Math.max(0,q-.25)/.75);if(q>.92)col.lerp(cC,(q-.92)/.08*.6);M.setColorAt(k,col);
+  const gq=Math.max(0,q-.55)/.45;glow.copy(col).multiplyScalar(.6+gq*gq*2.6);CAP.setColorAt(k,glow);
+  if(i===N-1)yl[j]=h;k++;}
+ M.instanceMatrix.needsUpdate=M.instanceColor.needsUpdate=CAP.instanceMatrix.needsUpdate=CAP.instanceColor.needsUpdate=true;
+ const pp=lineGeo.attributes.position;
+ for(let q=0;q<=48;q++){const u=q/48,jj=Math.min(N-1,Math.round(u*(N-1)));pp.setXYZ(q,-half+u*2*half,(yl[jj]||1)+1.6+Math.sin(u*9+t*1.2)*.25*(1-s),half+.1);}
+ pp.needsUpdate=true;trend.material.opacity=ease;
+ const dp=dots.geometry.attributes.position;for(let q=0;q<dp.count;q++)dp.setXYZ(q,pp.getX(q*6),pp.getY(q*6),pp.getZ(q*6));dp.needsUpdate=true;
+ const a=pg.attributes.position.array;if(!RM)for(let q=0;q<PN;q++){a[q*3+1]+=ps[q]*dt;if(a[q*3+1]>11)a[q*3+1]=0;}pg.attributes.position.needsUpdate=true;
+ cx+=(mx-cx)*.04;cy+=(my-cy)*.04;
+ const ang=-.6+(RM?0:Math.sin(t*.08)*.18)+cx*.5+s*.45,rad=mob?24:26,ht=13-s*3+cy*3;
+ cam.position.set(Math.sin(ang)*rad,ht,Math.cos(ang)*rad);cam.lookAt(0,mob?3.2:1.6,0);
+ comp.render();
+}
+frame();window.__glReady=true;
+if(!RM)R.setAnimationLoop(()=>{if(vis)frame();});
+else addEventListener('scroll',()=>requestAnimationFrame(frame),{passive:true});
+</script>
+</body>
+</html>
