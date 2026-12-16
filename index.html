@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0f1215;--bg2:#161b20;--card:#1b2128;--ink:#eef1f4;--mut:#9aa5b1;--line:rgba(238,241,244,.1);--ac:#ff5a36;--ac2:#ffb199;--lt:#eef0ec;--lti:#14181c;--ltm:#5a6570;--disp:"Sora",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+:root{color-scheme:dark;--sp:clamp(72px,9vw,128px);--bg:#0f1215;--bg2:#161b20;--card:#1b2128;--ink:#eef1f4;--mut:#9aa5b1;--line:rgba(238,241,244,.1);--ac:#ff5a36;--ac2:#ffb199;--lt:#eef0ec;--lti:#14181c;--ltm:#5a6570;--disp:"Sora",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:76px;overflow-x:clip}html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
@@ -78,7 +78,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 #hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block}
 #hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,rgba(15,18,21,.82) 30%,rgba(15,18,21,0) 60%);pointer-events:none}
-#hero .wrap{position:relative;z-index:2;width:100%;padding-block:120px 90px;pointer-events:none}
+#hero .wrap{position:relative;z-index:2;width:100%;padding-block:112px 100px;pointer-events:none}
 #hero .copy{max-width:640px;pointer-events:auto}
 .who{display:flex;align-items:center;gap:14px;margin-bottom:26px}
 .av{position:relative;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:600 20px var(--disp);background:var(--card);overflow:hidden}
@@ -115,30 +115,33 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 <div class="cue"><i></i>SCROLL</div>
 </section>
 
-<div class="mq" aria-hidden="true">
+<div class="mqs" aria-hidden="true">
+<div class="mq">
 <style>
-.mq{overflow:hidden;background:var(--ac);color:#fff;padding:16px 0;rotate:-1.5deg;margin:-10px -2vw 0;position:relative;z-index:3}
+.mqs{overflow:hidden;padding-block:14px 18px;margin-top:-14px;position:relative;z-index:3}
+.mq{overflow:hidden;background:var(--ac);color:#fff;padding:16px 0;rotate:-1.5deg;margin:0 -3vw;position:relative}
 .mq div{display:flex;gap:44px;width:max-content;font:600 clamp(24px,3vw,40px)/1 var(--disp);white-space:nowrap;will-change:transform}
 .mq span{display:inline-flex;align-items:center;gap:44px}.mq span::after{content:"";width:12px;height:12px;background:#fff;rotate:45deg}
-.mq.b{background:var(--lti);color:var(--ink);rotate:1deg;margin-top:-8px}.mq.b span::after{background:var(--ac)}
+.mq.b{background:var(--lti);color:var(--ink);rotate:1deg;margin-top:-6px}.mq.b span::after{background:var(--ac)}
 </style>
 <div id="mq1"></div>
 </div>
-<div class="mq b" aria-hidden="true"><div id="mq2"></div></div>
+<div class="mq b"><div id="mq2"></div></div>
+</div>
 
 <section id="nums">
 <style>
-#nums{position:relative;padding-block:clamp(90px,10vw,150px);overflow:hidden}
+#nums{position:relative;padding-block:var(--sp);overflow:hidden}
 #dots{position:absolute;inset:0;width:100%;height:100%;display:block}
 #nums .wrap{position:relative;pointer-events:none}
-#nums h2{max-width:16ch;margin-bottom:56px}#nums h2 em{font-style:normal;color:var(--ac)}
+#nums h2{max-width:16ch;margin-bottom:clamp(36px,5vw,56px)}#nums h2 em{font-style:normal;color:var(--ac)}
 .ng{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 @media(max-width:760px){.ng{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .ng div{border-top:1px solid var(--line);padding-top:18px}
 .ng b{display:block;font:600 clamp(48px,6.4vw,84px)/1 var(--disp);letter-spacing:-.03em}
 .ng b i{font-style:normal;color:var(--ac)}
 .ng span{display:block;margin-top:10px;color:var(--mut);font-size:15px;max-width:24ch}
-.hintd{margin-top:40px;font:500 12px var(--mono);color:var(--mut)}
+.hintd{margin:28px 0 0;font:500 12px var(--mono);color:var(--mut)}
 </style>
 <canvas id="dots" aria-hidden="true"></canvas>
 <div class="wrap">
@@ -157,8 +160,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 <section id="pipe" class="light">
 <style>
 #pipe{position:relative;overflow:hidden}
-#pipe .in{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-block:110px 60px}
-#pipe .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px;margin-bottom:30px}
+#pipe .in{display:flex;flex-direction:column;justify-content:center;padding-block:var(--sp)}
+@media(min-width:761px){#pipe .in{min-height:100svh;padding-block:96px 48px}}
+#pipe .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px;margin-bottom:clamp(28px,4vw,40px)}
 .pw{position:relative;aspect-ratio:1200/420;width:100%}
 .pw>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .node{position:absolute;translate:-50% -50%;width:clamp(96px,12vw,150px);text-align:center}
@@ -178,7 +182,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 
 <section id="work">
 <style>
-#work{padding-block:clamp(90px,10vw,140px) 40px}
+#work{padding-block:var(--sp) calc(var(--sp) - 40px)}
 #work .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px;margin-bottom:40px}
 .stack{position:relative}
 .pj{position:sticky;top:96px;margin-bottom:40px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(18px,3vw,36px);transform-origin:50% 0;box-shadow:0 -20px 60px -30px rgba(0,0,0,.6)}
@@ -208,7 +212,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 
 <section id="exp">
 <style>
-#exp{padding-block:clamp(90px,10vw,140px)}
+#exp{padding-block:var(--sp)}
 #exp .g{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(30px,6vw,80px)}
 @media(max-width:860px){#exp .g{grid-template-columns:minmax(0,1fr)}}
 #exp .side{position:sticky;top:110px;align-self:start}
@@ -219,6 +223,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .job{position:relative;margin-bottom:28px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
 .job::before{content:"";position:absolute;left:-34px;top:28px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:2px solid var(--ac)}
 .job .d{font:500 13px var(--mono);color:var(--ac2)}
+@media(max-width:560px){.tl{padding-left:24px}.tl::before,.tl .fill{left:5px}.job{padding:18px}.job::before{left:-24px;width:14px;height:14px;top:24px}.job ul{padding-left:16px}}
 .job h3{font-size:clamp(22px,2.2vw,28px);margin:8px 0 2px}
 .job .c{color:var(--mut);margin:0 0 14px}
 .job ul{margin:0;padding-left:18px;color:#cdd4da}.job li{margin:5px 0}
@@ -242,7 +247,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 
 <section id="skills" class="light">
 <style>
-#skills{padding-block:clamp(90px,10vw,140px);overflow:hidden}
+#skills{padding-block:var(--sp);overflow:hidden}
 #skills .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,70px);align-items:center}
 @media(max-width:860px){#skills .g{grid-template-columns:minmax(0,1fr)}}
 .sph{position:relative;aspect-ratio:1;max-width:520px;width:100%;margin-inline:auto;touch-action:pan-y;cursor:grab;user-select:none}
@@ -252,7 +257,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .sk{display:grid;gap:12px;margin-top:28px}
 .sk div{background:#fff;border:1px solid rgba(20,24,28,.1);border-radius:16px;padding:16px 18px}
 .sk b{font:600 17px var(--disp)}.sk p{margin:4px 0 0;color:var(--ltm);font-size:15px}
-.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:70px}
+.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:clamp(48px,6vw,72px)}
 @media(max-width:980px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.svc{grid-template-columns:minmax(0,1fr)}}
 .svc div{background:var(--lti);color:var(--ink);border-radius:22px;padding:24px}
@@ -276,7 +281,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 
 <section id="certs">
 <style>
-#certs{padding-block:clamp(90px,10vw,140px)}
+#certs{padding-block:var(--sp)}
 #certs .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px;margin-bottom:40px}
 .cg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 @media(max-width:760px){.cg{grid-template-columns:minmax(0,1fr)}}
@@ -293,7 +298,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 
 <section id="contact" class="light">
 <style>
-#contact{padding-block:clamp(90px,10vw,140px)}
+#contact{padding-block:var(--sp)}
 #contact .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,80px)}
 @media(max-width:860px){#contact .g{grid-template-columns:minmax(0,1fr)}}
 #contact h2{font-size:clamp(44px,6.6vw,88px)}#contact h2 em{font-style:normal;color:var(--ac)}
@@ -329,8 +334,8 @@ textarea{min-height:120px;resize:vertical}
 
 <footer>
 <style>
-footer{padding-block:60px 34px;overflow:hidden}
-.bigt{font:700 clamp(54px,13.5vw,210px)/.9 var(--disp);letter-spacing:-.05em;white-space:nowrap;color:var(--ink);margin:0}
+footer{padding-block:clamp(48px,6vw,72px) 34px;overflow:hidden}
+.bigt{font:700 clamp(44px,10.6vw,150px)/.95 var(--disp);letter-spacing:-.045em;white-space:nowrap;color:var(--ink);margin:0}
 
 .fl{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between;margin-top:30px;padding-top:20px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 </style>
@@ -447,6 +452,7 @@ const m1=gsap.to('#mq1',{xPercent:-33.333,duration:30,ease:'none',repeat:-1}),m2
 if(!RM)ScrollTrigger.create({onUpdate:s=>{const k=1+Math.min(5,Math.abs(s.getVelocity())/300);gsap.to([m1,m2],{timeScale:k*(s.direction),duration:.3,overwrite:true});gsap.to([m1,m2],{timeScale:s.direction,duration:1,delay:.3});}});
 else{m1.pause();m2.pause();}
 const SPLIT=!!window.SplitText;
+ScrollTrigger.defaults({toggleActions:'play none none reverse'});
 if(!RM){
  /* hero intro */
  const tl=gsap.timeline({paused:true});
@@ -475,9 +481,9 @@ if(!RM){
  const cards=gsap.utils.toArray('.pj');
  if(innerWidth>860)cards.forEach((c,i)=>{if(i<cards.length-1)gsap.to(c,{scale:.92-0.0*i,opacity:.55,filter:'blur(2px)',ease:'none',scrollTrigger:{trigger:cards[i+1],start:'top 90%',end:'top 96px',scrub:true}});});
  cards.forEach(c=>{const st={trigger:c,start:'top 75%'};
-  gsap.from(c.querySelectorAll('.gb'),{scaleY:0,transformOrigin:'50% 100%',duration:1,stagger:.05,ease:'power3.out',scrollTrigger:st});
-  if(window.DrawSVGPlugin)gsap.from(c.querySelectorAll('.gl2'),{drawSVG:'0%',duration:1.6,ease:'power2.inOut',scrollTrigger:st});
-  gsap.from(c.querySelectorAll('.ga'),{opacity:0,duration:1.4,scrollTrigger:st});
+  const gb=c.querySelectorAll('.gb'),ln=c.querySelector('.gl2');
+  if(gb.length)gsap.from(gb,{scaleY:0,transformOrigin:'50% 100%',duration:1,stagger:.05,ease:'power3.out',scrollTrigger:st});
+  if(ln)gsap.fromTo(c.querySelector('.ch svg'),{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',duration:1.8,ease:'power2.inOut',scrollTrigger:st});
   gsap.from(c.querySelectorAll('.tb s'),{scaleX:0,duration:1.2,stagger:.12,ease:'power3.out',scrollTrigger:st});
   c.querySelectorAll('.dnr').forEach(r=>{const p=+r.dataset.p,txt=c.querySelector('.dnt'),o={v:0};if(window.DrawSVGPlugin)gsap.fromTo(r,{drawSVG:'0%'},{drawSVG:`0% ${p}%`,duration:1.6,ease:'power3.out',scrollTrigger:st});gsap.to(o,{v:p,duration:1.6,ease:'power3.out',scrollTrigger:st,onUpdate:()=>txt.textContent=Math.round(o.v)+'%'});});
   const vz=c.querySelector('.viz');if(fine)c.addEventListener('pointermove',e=>{const b=vz.getBoundingClientRect();gsap.to(vz,{rotateY:((e.clientX-b.left)/b.width-.5)*10,rotateX:-((e.clientY-b.top)/b.height-.5)*8,transformPerspective:900,duration:.5});});c.addEventListener('pointerleave',()=>gsap.to(vz,{rotateX:0,rotateY:0,duration:.8}));});
