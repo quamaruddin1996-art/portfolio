@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mohammed Quamaruddin, Data Analyst</title>
-<meta name="claude:search" content="A personal portfolio website for a Hyderabad data analyst who builds Power BI dashboards, SQL and Excel reports and healthcare analytics. Visitors watch a glowing 3D bar chart sort itself on scroll, push an interactive dot grid, follow data packets through an animated pipeline, click through a live cross-filtering D3 dashboard of sample data, flip through stacked project cards, spin a 3D skills sphere and get in touch by email or LinkedIn. Dark graphite with a vivid orange accent, an animated analytics resume site.">
+<meta name="claude:search" content="A personal portfolio website for a Hyderabad data analyst who builds Power BI dashboards, SQL and Excel reports and healthcare analytics. Visitors watch a glowing 3D bar chart sort itself on scroll, push an interactive dot grid, follow data packets through an animated pipeline, click through a live cross-filtering D3 dashboard of sample data, watch SQL queries type themselves into charts, swipe 3D certificate cards, flip through stacked project cards, spin a 3D skills sphere and get in touch by email or LinkedIn. Dark graphite with a vivid orange accent, an animated analytics resume site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
@@ -71,6 +71,16 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 </div>
 </header>
 
+<nav id="sdots" aria-label="Page sections"></nav>
+<style>
+#sdots{position:fixed;right:18px;top:50%;translate:0 -50%;z-index:28;display:grid;gap:12px;mix-blend-mode:difference}
+#sdots a{position:relative;display:block;width:14px;height:14px;display:grid;place-items:center}
+#sdots i{display:block;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.45;transition:all .35s}
+#sdots a.on i{width:10px;height:10px;opacity:1;box-shadow:0 0 0 3px rgba(255,255,255,.25)}
+#sdots em{position:absolute;right:22px;top:50%;translate:6px -50%;font:500 12px var(--mono);font-style:normal;color:#fff;white-space:nowrap;opacity:0;transition:opacity .25s,translate .25s;pointer-events:none}
+#sdots a:hover em,#sdots a:focus-visible em{opacity:1;translate:0 -50%}
+@media(max-width:1100px){#sdots{display:none}}
+</style>
 <main id="top">
 
 <section id="hero">
@@ -238,6 +248,49 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 </div>
 </section>
 
+<section id="sql" class="light">
+<style>
+#sql{padding-block:var(--sp);overflow:hidden}
+#sql .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px;margin-bottom:clamp(24px,3vw,36px)}
+.qtabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.qtabs button{position:relative;overflow:hidden;font:600 13.5px var(--disp);min-height:42px;padding:0 16px;border-radius:12px;border:1px solid rgba(20,24,28,.14);background:#fff;color:var(--lti);cursor:pointer}
+.qtabs button[aria-pressed=true]{background:var(--lti);color:#fff;border-color:var(--lti)}
+.qtabs button s{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--ac);text-decoration:none}
+.qg{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:14px;align-items:stretch}
+@media(max-width:900px){.qg{grid-template-columns:minmax(0,1fr)}}
+.term{background:#11161b;border-radius:20px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(20,24,28,.6);display:flex;flex-direction:column;min-height:330px}
+.tbar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.07);font:500 12px var(--mono);color:#8a96a3}
+.tbar i{width:11px;height:11px;border-radius:50%;background:#3a4450}.tbar i:nth-child(1){background:#ff5f57}.tbar i:nth-child(2){background:#febc2e}.tbar i:nth-child(3){background:#28c840}
+.tbar span{margin-left:10px}
+.tbar button{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font:600 12px var(--disp);color:#fff;background:var(--ac);border:0;border-radius:8px;min-height:30px;padding:0 12px;cursor:pointer}
+.tbar button.pulse{animation:rp .6s ease 2}@keyframes rp{50%{box-shadow:0 0 0 6px rgba(255,90,54,.35)}}
+.code{flex:1;margin:0;padding:18px 20px;font:500 clamp(12.5px,1.15vw,14.5px)/1.75 var(--mono);color:#e6edf3;white-space:pre-wrap;overflow-wrap:anywhere}
+.code span{visibility:hidden}.code span.on{visibility:visible}
+.code .k{color:#ff7b5c;font-weight:600}.code .f{color:#8fb4ff}.code .s{color:#7ee0a8}.code .n{color:#ffb199}.code .c{color:#6b7783}
+.car{display:inline-block;width:.55em;height:1.15em;background:var(--ac);vertical-align:-.2em;margin-left:1px;animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}
+.tstat{padding:10px 20px 14px;font:500 12px var(--mono);color:#7ee0a8;min-height:40px;opacity:0}
+.res{background:#fff;border:1px solid rgba(20,24,28,.1);border-radius:20px;padding:16px 18px;display:flex;flex-direction:column;gap:12px;box-shadow:0 30px 60px -36px rgba(20,24,28,.45)}
+.res h3{font-size:18px}.res p.sub{margin:0;color:var(--ltm);font-size:14px}
+.rt{width:100%;border-collapse:collapse;font-size:14px}
+.rt th{text-align:left;font:500 11.5px var(--mono);color:var(--ltm);padding:6px 8px;border-bottom:1px solid rgba(20,24,28,.12)}
+.rt td{padding:8px;border-bottom:1px solid rgba(20,24,28,.06);font-variant-numeric:tabular-nums}
+.rt th:not(:first-child),.rt td:not(:first-child){text-align:right}
+.rbars{display:grid;gap:7px;margin-top:auto}
+.rbars div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;align-items:center;font-size:12.5px;color:var(--ltm)}
+.rbars s{display:block;height:10px;border-radius:6px;background:linear-gradient(90deg,var(--ac),#ffa58c);transform-origin:0;text-decoration:none}
+.snote{margin:12px 2px 0;font-size:13px;color:var(--ltm)}
+</style>
+<div class="wrap">
+<div class="top"><div><span class="eb">// sql</span><h2>From query to insight</h2></div><p class="lead">Watch a question become an answer: the SQL types itself, runs, and the result turns into a chart. It cycles through three real-world style queries; pick one to jump to it.</p></div>
+<div class="qtabs" id="qtabs" role="group" aria-label="Choose a query"></div>
+<div class="qg">
+<div class="term"><div class="tbar"><i></i><i></i><i></i><span id="qfile">revenue_by_centre.sql</span><button type="button" id="qrun">▶ Run</button></div><pre class="code" id="qcode" aria-live="off"></pre><div class="tstat" id="qstat"></div></div>
+<div class="res" id="qres" aria-live="polite"><div><h3 id="qtitle">Result</h3><p class="sub" id="qsub"></p></div><table class="rt" id="qtable"></table><div class="rbars" id="qbars"></div></div>
+</div>
+<p class="snote">Sample tables and figures for this demo, not real patient or business data.</p>
+</div>
+</section>
+
 <section id="work">
 <style>
 #work{padding-block:var(--sp) calc(var(--sp) - 40px)}
@@ -341,22 +394,30 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 <style>
 #certs{padding-block:var(--sp)}
 #certs .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px;margin-bottom:40px}
-.cg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-@media(max-width:760px){.cg{grid-template-columns:minmax(0,1fr)}}
-.ce{display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;transition:border-color .3s,translate .3s}
-.ce:hover{border-color:rgba(255,90,54,.5);translate:0 -3px}
-.ce i{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:12px;background:var(--bg2);border:1px solid var(--line);font:600 13px var(--disp);color:var(--ac2);font-style:normal}
-.ce b{display:block;font-weight:600}.ce span{color:var(--mut);font-size:14px}
+#certs{overflow:hidden}
+@media(min-width:901px){#certs{min-height:100svh;display:flex;align-items:center}#certs>.wrap{width:100%}}
+@media(max-width:560px){.code{font-size:12px;padding:14px 14px}}
+.cw{perspective:1400px}
+.cg{display:flex;gap:16px;transform-style:preserve-3d;will-change:transform}
+.ce{flex:none;width:300px;min-height:190px;display:flex;flex-direction:column;gap:14px;background:linear-gradient(160deg,#1f262e,#161b20);border:1px solid var(--line);border-radius:22px;padding:20px;transition:border-color .3s;transform-style:preserve-3d}
+.ce:hover{border-color:rgba(255,90,54,.55)}
+.ce i{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:var(--ac);color:#fff;font:700 14px var(--disp);font-style:normal;box-shadow:0 10px 24px -10px var(--ac)}
+.ce b{display:block;font:600 17px/1.3 var(--disp)}.ce span{display:block;color:var(--mut);font-size:14px;margin-top:auto}
+@media(max-width:900px){.cg{overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;scrollbar-width:thin}.ce{width:min(70vw,280px);scroll-snap-align:center}}
+.chint{margin:14px 0 0;font:500 12px var(--mono);color:var(--mut)}
 </style>
 <div class="wrap">
 <div class="top"><div><span class="eb">// learning</span><h2>Certificates</h2></div><p class="lead">Job simulations from global firms and structured courses in SQL, Python, Power BI and Excel.</p></div>
-<div class="cg" id="cg"></div>
+<div class="cw"><div class="cg" id="cg"></div></div><p class="chint" id="chint">Keep scrolling: the certificates slide past in 3D</p>
 </div>
 </section>
 
 <section id="contact" class="light">
+<canvas id="aur" aria-hidden="true"></canvas>
 <style>
-#contact{padding-block:var(--sp)}
+#contact{padding-block:var(--sp);position:relative;overflow:hidden}
+#aur{position:absolute;inset:0;width:100%;height:100%;display:block}
+#contact .wrap{position:relative}
 #contact .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,80px)}
 @media(max-width:860px){#contact .g{grid-template-columns:minmax(0,1fr)}}
 #contact h2{font-size:clamp(44px,6.6vw,88px)}#contact h2 em{font-style:normal;color:var(--ac)}
@@ -430,7 +491,8 @@ const SV=[['Power BI dashboards','From raw sources to a published, secure report
 document.getElementById('svc').innerHTML=SV.map(s=>`<div class="spot"><svg viewBox="0 0 24 24" aria-hidden="true">${s[2]}</svg><b>${s[0]}</b><p>${s[1]}</p></div>`).join('');
 
 const CE=[['SQL (Basic)','HackerRank · 2026','HR'],['Quantium Data Analytics Job Simulation','Forage · 2024','QU'],['PwC Switzerland Power BI Job Simulation','Forage · 2024','PwC'],['Accenture Data Analytics and Visualization Job Simulation','Forage · 2024','AC'],['Tata Data Visualisation Job Simulation','Forage · 2024','TA'],['Python for Beginner and Intermediate Learners','Codebasics · 2024','PY'],['SQL Beginner to Advanced for Data Professionals','Codebasics · 2024','SQL'],['Learning Data Analytics 1: Foundations','LinkedIn · 2024','LI'],['Power BI Data Analytics for All Levels 2.0','Codebasics','BI'],['Excel: Mother of Business Intelligence','Codebasics · 2023','XL']];
-document.getElementById('cg').innerHTML=CE.map(c=>`<div class="ce spot"><i>${c[2]}</i><div><b>${c[0]}</b><span>${c[1]}</span></div></div>`).join('');
+document.getElementById('cg').innerHTML=CE.map(c=>`<div class="ce"><i>${c[2]}</i><b>${c[0]}</b><span>${c[1]}</span></div>`).join('');
+if(innerWidth<=900)document.getElementById('chint').textContent='Swipe to see all '+CE.length+' certificates';
 
 document.getElementById('cf').addEventListener('submit',e=>{e.preventDefault();const m=document.getElementById('fm'),n=document.getElementById('cn').value.trim();
  if(!n){m.textContent='Please add your name.';return;}
@@ -527,7 +589,7 @@ if(!RM){
  /* section headings */
  document.querySelectorAll('h2').forEach(h=>{if(SPLIT){const s=SplitText.create(h,{type:'words,chars',mask:'words'});gsap.from(s.chars,{yPercent:110,duration:.9,stagger:.015,ease:'power4.out',scrollTrigger:{trigger:h,start:'top 85%'}});}});
  document.querySelectorAll('.eb').forEach(e=>{const t=e.textContent;ScrollTrigger.create({trigger:e,start:'top 90%',once:true,onEnter:()=>window.ScrambleTextPlugin&&gsap.to(e,{duration:1,scrambleText:{text:t,chars:'01/<>_'}})});});
- gsap.utils.toArray('.lead,.ce,.job,.edu,.cl li,#cf,.sk div,.svc div,.ng div').forEach(el=>gsap.from(el,{y:40,opacity:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 92%'}}));
+ gsap.utils.toArray('.lead,.job,.edu,.cl li,#cf,.sk div,.svc div,.ng div').forEach(el=>gsap.from(el,{y:40,opacity:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 92%'}}));
  /* pipeline: draw path, light nodes, run packets */
  const nodes=[...document.querySelectorAll('.node')],pk=document.getElementById('pk');
  if(window.MotionPathPlugin&&innerWidth>760){
@@ -560,6 +622,80 @@ if(!RM){
 }else{window.__heroIn=()=>{};document.querySelectorAll('.node').forEach(n=>n.classList.add('on'));document.querySelectorAll('.dnt').forEach(t=>t.textContent=t.dataset.p+'%');document.querySelectorAll('.dnr').forEach(r=>{r.setAttribute('stroke-dasharray',`${r.dataset.p} 100`);r.setAttribute('pathLength','100');});}
 document.querySelectorAll('[data-n]').forEach(b=>{const n=+b.dataset.n,s=b.dataset.s||'';const o={v:0};const set=()=>b.innerHTML=Math.round(o.v)+(s?`<i>${s}</i>`:'');if(RM){o.v=n;set();return;}ScrollTrigger.create({trigger:b,start:'top 90%',once:true,onEnter:()=>gsap.to(o,{v:n,duration:1.8,ease:'power2.out',onUpdate:set})});});
 }
+}
+</script>
+
+<script>
+{
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,G=window.gsap;
+/* ---------- SQL: query to insight ---------- */
+const Q=[
+ {tab:'Revenue by centre',file:'revenue_by_centre.sql',sql:"SELECT centre,\n       SUM(revenue) AS revenue,\n       COUNT(DISTINCT patient_id) AS patients\nFROM   visits\nWHERE  visit_date >= '2026-01-01'\nGROUP  BY centre\nORDER  BY revenue DESC;",title:'Revenue by centre',sub:'Which centre earns the most this year?',cols:['centre','revenue','patients'],rows:[['North','₹5.62 Cr','2,310'],['South','₹4.51 Cr','1,940'],['East','₹3.58 Cr','1,505'],['West','₹2.38 Cr','1,012']],bars:[100,80,64,42],ms:'0.21s'},
+ {tab:'Patient journey',file:'patient_funnel.sql',sql:"SELECT stage,\n       COUNT(DISTINCT patient_id) AS patients\nFROM   patient_journey\nGROUP  BY stage, stage_order\nORDER  BY stage_order;",title:'Patient journey funnel',sub:'Where do patients drop off?',cols:['stage','patients','of enquiries'],rows:[['Enquiry','1,240','100%'],['Consultation','860','69%'],['Diagnostics','610','49%'],['Treatment','395','32%'],['Follow-up','352','28%']],bars:[100,69,49,32,28],ms:'0.18s'},
+ {tab:'Doctor ranking',file:'doctor_rank.sql',sql:"SELECT doctor,\n       ROUND(AVG(rating), 1) AS rating,\n       RANK() OVER (ORDER BY SUM(revenue) DESC) AS rnk\nFROM   doctor_kpis\nWHERE  month = '2026-11'\nGROUP  BY doctor;",title:'Doctor ranking',sub:'Who leads this month, and how do patients rate them?',cols:['doctor','rating','rank'],rows:[['Doctor A','4.8','1'],['Doctor B','4.6','2'],['Doctor C','4.7','3'],['Doctor D','4.4','4']],bars:[100,86,78,63],ms:'0.26s'}];
+const qtabs=document.getElementById('qtabs'),code=document.getElementById('qcode'),stat=document.getElementById('qstat'),run=document.getElementById('qrun');
+qtabs.innerHTML=Q.map((q,i)=>`<button type="button" data-i="${i}" aria-pressed="false">${q.tab}<s></s></button>`).join('');
+const RX=/('[^']*')|(\b\d+(?:\.\d+)?\b)|(\b(?:SELECT|FROM|WHERE|GROUP|BY|ORDER|DESC|AS|DISTINCT|OVER|AND)\b)|(\b(?:SUM|COUNT|ROUND|AVG|RANK)\b)|([\s\S])/g;
+function build(sql){code.textContent='';const frag=document.createDocumentFragment(),spans=[];let m;RX.lastIndex=0;
+ while((m=RX.exec(sql))){const cls=m[1]?'s':m[2]?'n':m[3]?'k':m[4]?'f':'';for(const ch of m[0]){const s=document.createElement('span');if(cls)s.className=cls;s.textContent=ch;frag.append(s);spans.push(s);}}
+ code.append(frag);return spans;}
+const car=document.createElement('i');car.className='car';
+let cur=-1,tl=null,vis=false,auto=!RM;
+function show(i,instant){cur=i;const q=Q[i];if(tl)tl.kill();
+ qtabs.querySelectorAll('button').forEach((b,k)=>{b.setAttribute('aria-pressed',k===i);if(G)G.set(b.querySelector('s'),{width:0});});
+ document.getElementById('qfile').textContent=q.file;document.getElementById('qtitle').textContent=q.title;document.getElementById('qsub').textContent=q.sub;
+ const tb=document.getElementById('qtable');tb.textContent='';const hr=tb.insertRow();q.cols.forEach(c=>{const th=document.createElement('th');th.textContent=c;hr.append(th);});
+ const trs=q.rows.map(r=>{const tr=tb.insertRow();r.forEach(v=>{tr.insertCell().textContent=v;});return tr;});
+ const bw=document.getElementById('qbars');bw.innerHTML=q.rows.map((r,k)=>`<div><span></span><s style="width:${q.bars[k]}%"></s></div>`).join('');bw.querySelectorAll('span').forEach((s,k)=>s.textContent=q.rows[k][0]);
+ const bars=[...bw.querySelectorAll('s')],spans=build(q.sql);stat.textContent='✓ '+q.rows.length+' rows returned in '+q.ms;
+ if(instant||!G||RM){spans.forEach(s=>s.classList.add('on'));code.append(car);stat.style.opacity=1;return;}
+ G.set(trs,{opacity:0,y:10});G.set(bars,{scaleX:0});G.set(stat,{opacity:0});
+ const o={n:0};tl=G.timeline({paused:!vis});
+ tl.to(o,{n:spans.length,duration:spans.length*.02,ease:'none',onUpdate(){const n=Math.floor(o.n);for(let k=0;k<spans.length;k++)spans[k].classList.toggle('on',k<n);const last=spans[Math.max(0,n-1)];last.after(car);}})
+  .add(()=>{run.classList.remove('pulse');void run.offsetWidth;run.classList.add('pulse');},'+=.25')
+  .to(stat,{opacity:1,duration:.3},'+=.35')
+  .to(trs,{opacity:1,y:0,duration:.45,stagger:.08,ease:'power2.out'},'<')
+  .to(bars,{scaleX:1,duration:.9,stagger:.08,ease:'power3.out'},'<.15')
+  .to({},{duration:3.2});
+ if(auto)tl.to(qtabs.querySelectorAll('button')[i].querySelector('s'),{width:'100%',duration:tl.duration(),ease:'none'},0);
+ tl.eventCallback('onComplete',()=>{if(auto)show((cur+1)%Q.length);});}
+qtabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;auto=false;show(+b.dataset.i);if(tl&&vis)tl.play();});
+run.addEventListener('click',()=>{show(cur<0?0:cur);if(tl)tl.play();});
+new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&cur<0)show(0);if(tl)vis?tl.play():tl.pause();},{threshold:.25}).observe(document.getElementById('sql'));
+
+/* ---------- certificates: 3D horizontal track ---------- */
+const cg=document.getElementById('cg');
+const tilt=(cx,wd)=>{if(RM||!G)return;cg.querySelectorAll('.ce').forEach(c=>{const b=c.getBoundingClientRect(),d=(b.left+b.width/2-cx)/wd;G.set(c,{rotateY:Math.max(-35,Math.min(35,d*-40)),z:-Math.abs(d)*160,opacity:1-Math.min(.5,Math.abs(d)*.6)});});};
+if(G&&window.ScrollTrigger&&!RM&&innerWidth>900){
+ const dist=()=>Math.max(0,cg.scrollWidth-cg.clientWidth);
+ G.to(cg,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'#certs',start:'top top',end:()=>'+='+dist(),pin:true,scrub:1,invalidateOnRefresh:true,onUpdate:()=>tilt(innerWidth/2,innerWidth)}});
+ tilt(innerWidth/2,innerWidth);
+}else{const t=()=>{const b=cg.getBoundingClientRect();tilt(b.left+b.width/2,b.width*1.4);};cg.addEventListener('scroll',()=>requestAnimationFrame(t),{passive:true});t();}
+
+/* ---------- contact: live aurora background ---------- */
+const av=document.getElementById('aur'),gl=av&&av.getContext('webgl',{antialias:false,alpha:false});
+if(gl){const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o;},pr=gl.createProgram();
+ gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'));
+ gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,'precision mediump float;uniform vec2 r;uniform float t;void main(){vec2 p=gl_FragCoord.xy/r;float k=r.x/r.y;p.x*=k;float a=0.;for(int i=0;i<4;i++){float f=float(i);vec2 c=vec2((.5+.42*sin(t*.12*(f+1.)+f*1.7))*k,.5+.38*cos(t*.1*(f+1.3)+f));a+=exp(-dot(p-c,p-c)*(4.+f));}float w=.5+.5*sin(p.x*3.+p.y*4.+t*.25);vec3 bg=vec3(.933,.941,.925);vec3 c1=mix(vec3(1.,.48,.33),vec3(1.,.74,.62),w);gl_FragColor=vec4(mix(bg,c1,clamp(a*.3,0.,.34)),1.);}'));
+ gl.linkProgram(pr);gl.useProgram(pr);const bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+ const lp=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(lp);gl.vertexAttribPointer(lp,2,gl.FLOAT,false,0,0);
+ const ur=gl.getUniformLocation(pr,'r'),ut=gl.getUniformLocation(pr,'t');let on=false,t0=performance.now();
+ const sz=()=>{const s=.6;av.width=Math.max(1,av.clientWidth*s);av.height=Math.max(1,av.clientHeight*s);gl.viewport(0,0,av.width,av.height);gl.uniform2f(ur,av.width,av.height);};
+ new ResizeObserver(()=>{sz();if(RM)draw(0);}).observe(av);sz();
+ const draw=tm=>{gl.uniform1f(ut,RM?20:(tm-t0)/1000+20);gl.drawArrays(gl.TRIANGLES,0,3);};
+ const loop=tm=>{if(!on)return;draw(tm);requestAnimationFrame(loop);};
+ new IntersectionObserver(es=>{on=es[0].isIntersecting&&!RM;if(on)requestAnimationFrame(loop);else draw(performance.now());},{}).observe(av);
+}
+
+/* ---------- side section indicator ---------- */
+const SEC=[['hero','Home'],['nums','Impact'],['pipe','Pipeline'],['demo','Live demo'],['sql','SQL'],['work','Projects'],['exp','Experience'],['skills','Skills'],['certs','Certificates'],['contact','Contact']];
+const sd=document.getElementById('sdots');
+sd.innerHTML=SEC.map(s=>`<a href="#${s[0]}" aria-label="${s[1]}"><em>${s[1]}</em><i></i></a>`).join('');
+const links=[...sd.querySelectorAll('a')];
+links.forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();window.__lenis?window.__lenis.scrollTo(t,{offset:-10}):t.scrollIntoView({behavior:RM?'auto':'smooth'});}));
+const sdIO=new IntersectionObserver(es=>{es.forEach(x=>{if(x.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+x.target.id));}});},{rootMargin:'-45% 0px -50% 0px'});
+SEC.forEach(s=>{const el=document.getElementById(s[0]);if(el)sdIO.observe(el);});
+if(window.ScrollTrigger){ScrollTrigger.sort();ScrollTrigger.refresh();}
 }
 </script>
 
