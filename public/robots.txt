@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://quamaruddin1996-art.github.io/portfolio/sitemap.xml

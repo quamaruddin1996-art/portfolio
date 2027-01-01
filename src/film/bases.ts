@@ -1,0 +1,2 @@
+/* Where each set stands in the world */
+export const B: Record<string, [number, number, number]> = { impact: [-15, 0, 0], dash: [0, -16, 0], sql: [20, -16, 0], csv: [31, -16, 0], bench: [36, -4, 0], dock: [46, -16, 0], healthcare: [40, -34, 0], bi360: [60, -34, 0], hospitality: [80, -34, 0], fmcg: [100, -34, 0], timeline: [100, -52, 0], skills: [78, -52, 0], certs: [58, -52, 0], signals: [38, -52, 0] };

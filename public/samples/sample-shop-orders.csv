@@ -1,0 +1,144 @@
+order_id,product,category,city,units,unit_price,total
+5001,Notebook,Stationery,Pune,5,₹60,300
+5002,Pen set,Stationery,Hyderabad,7,₹220,1540
+5003,Backpack,Travel,Delhi,1,₹1799,1799
+5004,Notebook,Stationery,Chennai,3,₹60,180
+5005,Notebook,Stationery,hyderabad,8,₹60,480
+5006,Lunch box,Kitchen,Hyderabad,1,₹549,549
+5007,Notebook,Stationery,Chennai,8,₹60,480
+5008,Backpack,Travel,Pune,2,₹1799,3598
+5009,Desk lamp,Home,Pune,3,₹1250,3750
+5010,Backpack,Travel,Pune,1,₹1799,1799
+5011,Backpack,Travel, Delhi,5,₹1799,8995
+5012,Lunch box,Kitchen,Pune,8,₹549,4392
+5013,Water bottle,Kitchen, Delhi,4,₹399,1596
+5014,Backpack,Travel,hyderabad,7,₹1799,12593
+5014,Backpack,Travel,hyderabad,7,₹1799,12593
+5015,Water bottle,Kitchen,hyderabad,6,₹399,2394
+5016,Water bottle,Kitchen,Hyderabad,8,₹399,3192
+5017,Lunch box,Kitchen,Delhi,8,₹549,4392
+5018,Water bottle,Kitchen,Hyderabad,7,₹399,2793
+5019,Lunch box,Kitchen,Delhi,4,₹549,2196
+5020,Pen set,Stationery,Pune,9,₹220,1980
+5021,Desk lamp,Home,Hyderabad,6,₹1250,7500
+5022,Backpack,Travel, Delhi,2,₹1799,3598
+5022,Backpack,Travel, Delhi,2,₹1799,3598
+5023,Backpack,Travel,Chennai,8,₹1799,14392
+5024,Pen set,Stationery,Pune,2,₹220,440
+5025,Water bottle,Kitchen,Hyderabad,4,₹399,1596
+5026,Notebook,Stationery,Chennai,9,₹60,540
+5027,Lunch box,Kitchen,Delhi,4,₹549,2196
+5027,Lunch box,Kitchen,Delhi,4,₹549,2196
+5028,Lunch box,Kitchen,Hyderabad,6,₹549,3294
+5029,Pen set,Stationery,Hyderabad,6,₹220,1320
+5030,Backpack,Travel,hyderabad,4,₹1799,7196
+5031,Backpack,Travel,Chennai,1,₹1799,1799
+5032,Desk lamp,Home,hyderabad,1,₹1250,1250
+5033,NOTEBOOK,Stationery,Delhi,9,₹60,540
+5034,Desk lamp,Home, Delhi,2,₹1250,2500
+5035,Backpack,Travel,Chennai,3,₹1799,5397
+5036,Notebook,Stationery,Delhi,8,₹60,480
+5037,Lunch box,Kitchen,hyderabad,8,₹549,4392
+5038,Notebook,Stationery,hyderabad,5,₹60,300
+5039,Pen set,Stationery,Pune,4,₹220,880
+5040,WATER BOTTLE,Kitchen, Delhi,2,₹399,798
+5041,Backpack,Travel,Delhi,7,₹1799,12593
+5042,Lunch box,Kitchen, Delhi,9,₹549,4941
+5042,Lunch box,Kitchen, Delhi,9,₹549,4941
+5043,Water bottle,Kitchen, Delhi,4,₹399,1596
+5044,PEN SET,Stationery,Pune,5,₹220,1100
+5045,Lunch box,Kitchen,Pune,6,₹549,3294
+5046,Desk lamp,Home,Chennai,6,₹1250,7500
+5047,Backpack,Travel,Chennai,5,₹1799,8995
+5048,Water bottle,Kitchen,Pune,2,₹399,798
+5049,Desk lamp,Home,Pune,1,₹1250,1250
+5050,Backpack,Travel,Delhi,7,₹1799,12593
+5051,Notebook,Stationery,Delhi,1,₹60,60
+5051,Notebook,Stationery,Delhi,1,₹60,60
+5052,Lunch box,Kitchen,Pune,3,₹549,1647
+5053,Pen set,Stationery,Pune,2,₹220,440
+5054,Water bottle,Kitchen,Pune,8,₹399,3192
+5055,Lunch box,Kitchen, Delhi,7,₹549,3843
+5056,Water bottle,Kitchen,Delhi,1,₹399,error
+5057,Pen set,Stationery,hyderabad,8,₹220,1760
+5058,Pen set,Stationery,hyderabad,4,₹220,880
+5059,Pen set,Stationery,Pune,6,₹220,1320
+5060,Notebook,Stationery,hyderabad,2,₹60,120
+5061,Backpack,Travel,Hyderabad,5,₹1799,8995
+5062,Desk lamp,Home,Chennai,2,₹1250,2500
+5063,Water bottle,Kitchen,hyderabad,8,₹399,3192
+5064,Notebook,Stationery,hyderabad,1,₹60,60
+5065,Notebook,Stationery,hyderabad,6,₹60,360
+5066,Pen set,Stationery, Delhi,2,₹220,440
+5067,Lunch box,Kitchen,Pune,9,₹549,4941
+5068,Lunch box,Kitchen,Chennai,9,₹549,4941
+5069,Desk lamp,Home,Chennai,1,₹1250,1250
+5070,Desk lamp,Home, Delhi,9,₹1250,11250
+5071,NOTEBOOK,Stationery,hyderabad,8,₹60,480
+5071,NOTEBOOK,Stationery,hyderabad,8,₹60,480
+5072,Pen set,Stationery,hyderabad,9,₹220,1980
+5073,PEN SET,Stationery, Delhi,7,₹220,1540
+5074,Desk lamp,Home,Chennai,2,₹1250,2500
+5075,NOTEBOOK,Stationery,Pune,1,₹60,60
+5076,Lunch box,Kitchen,hyderabad,1,₹549,549
+5077,Backpack,Travel,Pune,8,₹1799,14392
+5078,Desk lamp,Home, Delhi,1,₹1250,1250
+5079,Lunch box,Kitchen,Chennai,6,₹549,3294
+5079,Lunch box,Kitchen,Chennai,6,₹549,3294
+5080,Water bottle,Kitchen,Delhi,7,₹399,2793
+5081,Water bottle,Kitchen,Delhi,5,₹399,1995
+5081,Water bottle,Kitchen,Delhi,5,₹399,1995
+5082,Lunch box,Kitchen,Chennai,7,₹549,3843
+5083,Pen set,Stationery,Delhi,2,₹220,error
+5084,Desk lamp,Home,Hyderabad,7,₹1250,8750
+5085,Lunch box,Kitchen,hyderabad,9,₹549,4941
+5086,Lunch box,Kitchen, Delhi,1,₹549,549
+5087,Water bottle,Kitchen,hyderabad,3,₹399,error
+5088,Desk lamp,Home,Pune,7,₹1250,8750
+5088,Desk lamp,Home,Pune,7,₹1250,8750
+5089,Notebook,Stationery,Delhi,6,₹60,error
+5090,Lunch box,Kitchen,Delhi,9,₹549,4941
+5091,NOTEBOOK,Stationery,Chennai,7,₹60,420
+5092,Pen set,Stationery,hyderabad,8,₹220,1760
+5093,Water bottle,Kitchen, Delhi,9,₹399,3591
+5094,Notebook,Stationery, Delhi,3,₹60,180
+5094,Notebook,Stationery, Delhi,3,₹60,180
+5095,Backpack,Travel,Chennai,7,₹1799,12593
+5096,Desk lamp,Home,Pune,9,₹1250,11250
+5096,Desk lamp,Home,Pune,9,₹1250,11250
+5097,Pen set,Stationery,Delhi,8,₹220,1760
+5098,Lunch box,Kitchen, Delhi,6,₹549,3294
+5099,WATER BOTTLE,Kitchen,Pune,9,₹399,3591
+5100,Desk lamp,Home,Hyderabad,1,₹1250,1250
+5101,BACKPACK,Travel,Delhi,9,₹1799,16191
+5102,Desk lamp,Home,Delhi,1,₹1250,1250
+5103,Notebook,Stationery,Delhi,1,₹60,60
+5104,Backpack,Travel,hyderabad,3,₹1799,5397
+5105,Backpack,Travel, Delhi,9,₹1799,16191
+5106,Backpack,Travel,Chennai,9,₹1799,16191
+5107,Lunch box,Kitchen,hyderabad,7,₹549,3843
+5108,Backpack,Travel,hyderabad,5,₹1799,8995
+5109,Notebook,Stationery,Hyderabad,3,₹60,180
+5110,Lunch box,Kitchen,Delhi,3,₹549,1647
+5111,Backpack,Travel,Delhi,5,₹1799,8995
+5112,LUNCH BOX,Kitchen, Delhi,6,₹549,3294
+5113,Pen set,Stationery, Delhi,9,₹220,1980
+5114,Pen set,Stationery,Hyderabad,9,₹220,1980
+5115,Lunch box,Kitchen,hyderabad,7,₹549,3843
+5116,LUNCH BOX,Kitchen,hyderabad,7,₹549,3843
+5117,Water bottle,Kitchen,hyderabad,8,₹399,3192
+5118,Desk lamp,Home,Hyderabad,6,₹1250,7500
+5119,Water bottle,Kitchen, Delhi,4,₹399,1596
+5120,Pen set,Stationery,Pune,1,₹220,220
+5120,Pen set,Stationery,Pune,1,₹220,220
+5121,Water bottle,Kitchen, Delhi,3,₹399,1197
+5122,Notebook,Stationery,hyderabad,3,₹60,180
+5122,Notebook,Stationery,hyderabad,3,₹60,180
+5123,Pen set,Stationery,Delhi,1,₹220,220
+5124,LUNCH BOX,Kitchen, Delhi,6,₹549,3294
+5125,Notebook,Stationery,Pune,7,₹60,420
+5126,Notebook,Stationery,Chennai,1,₹60,60
+5127,Desk lamp,Home,Delhi,2,₹1250,2500
+5128,Notebook,Stationery,Chennai,2,₹60,120
+5129,Backpack,Travel, Delhi,4,₹1799,7196
+5130,Desk lamp,Home,Hyderabad,5,₹1250,6250

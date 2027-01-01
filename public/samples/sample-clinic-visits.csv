@@ -1,0 +1,162 @@
+Visit ID,Visit Date,Centre,Service,Amount,Status
+V-1001,08/03/2026,centre c,lab test,1250,completed
+V-1001,08/03/2026,centre c,lab test,1250,completed
+V-1002,14 May 2026,Centre A,Scan,"2,600",Completed
+V-1003,2026-05-25,CENTRE A,Consultation,Rs 650,Cancelled
+V-1004,28/05/2026,Centre A,Scan,"2,950",Completed
+V-1005,17 May 2026, Centre B ,Scan,"Rs 2,200",Completed
+V-1006,11 Jun 2026, Centre B ,Consultation,₹650,completed
+V-1007,2026-06-25,Centre C,Lab test,"1,800",Cancelled
+V-1008,16/05/2026,centre c,Procedure,9500,completed
+V-1009,2026-04-17,CENTRE A,Consultation,600,Cancelled
+V-1010,9 Apr 2026,Centre D,Lab test,"1,800",Cancelled
+V-1011,2026-04-17,Centre A,Scan,₹3200,Completed
+V-1012,26/04/2026, Centre B ,Consultation,800,completed
+V-1013,01/04/2026,CENTRE A,Procedure,₹7700,completed
+V-1014,2026-01-02,CENTRE A,Consultation,700,Cancelled
+V-1015,05/06/2026,Centre A,Procedure,₹7450,Completed
+V-1016,22/05/2026,centre c,lab test,-,Completed
+V-1017,2026-05-12, Centre B ,Scan,"Rs 2,150",Completed
+V-1018,11/05/2026,Centre C,Consultation,800,Completed
+V-1019,23/04/2026,Centre D,lab test,"1,300",completed
+V-1020,20/04/2026,Centre B,Consultation,750,Completed
+V-1021,25/05/2026,Centre A,Scan,"Rs 2,750",Cancelled
+V-1022,28 Feb 2026, Centre B ,Procedure,"11,550",Cancelled
+V-1023,2026-06-06,Centre B,Lab test,₹1700,Completed
+V-1024,2026-06-04,Centre B,Consultation,850,completed
+V-1025,16 Apr 2026,centre c,Consultation,650,completed
+V-1026,2026-03-08,centre c,Consultation,₹850,Completed
+V-1027,18 Apr 2026,Centre A,Scan,3000,completed
+V-1028,23 Apr 2026,Centre D,Lab test,1150,Completed
+V-1029,21 May 2026, Centre B ,Lab test,"1,250",Cancelled
+V-1030,18 Apr 2026,centre c,Consultation,Rs 550,Cancelled
+V-1031,08/03/2026,Centre B,Lab test,1750,completed
+V-1032,22 Feb 2026,Centre D,lab test,₹1600,completed
+V-1032,22 Feb 2026,Centre D,lab test,₹1600,completed
+V-1033,08/03/2026,CENTRE A,Lab test,"1,500",Completed
+V-1034,2026-06-27,Centre C,Lab test,1800,Cancelled
+V-1035,17/05/2026,Centre A,Lab test,"Rs 1,650",Completed
+V-1036,22 Mar 2026,centre c,Consultation,800,Completed
+V-1037,24 Jun 2026,Centre D,lab test,1200,Cancelled
+V-1038,2026-06-09,Centre A,lab test,1800,Cancelled
+V-1039,21 Jan 2026,CENTRE A,Lab test,1700,Cancelled
+V-1040,19/04/2026,Centre A,Consultation,₹800,completed
+V-1041,16 Mar 2026,Centre D,Scan,3350,Completed
+V-1042,16/06/2026,Centre A,Consultation,600,Completed
+V-1043,2026-06-26,Centre D,Consultation,₹900,Cancelled
+V-1044,24/05/2026,centre c,Lab test,"1,450",Completed
+V-1045,08/02/2026,centre c,Consultation,700,completed
+V-1046,28 Apr 2026,CENTRE A,Scan,2600,completed
+V-1047,2026-06-07,Centre D,Procedure,11600,Cancelled
+V-1048,17 Apr 2026,Centre C,Consultation,800,Cancelled
+V-1048,17 Apr 2026,Centre C,Consultation,800,Cancelled
+V-1049,12 Mar 2026,Centre A,Lab test,"Rs 1,700",Cancelled
+V-1050,7 Jun 2026,Centre B,Consultation,Rs 650,completed
+V-1051,2026-04-25,Centre C,Scan,"3,300",Cancelled
+V-1052,24 May 2026,CENTRE A,Scan,3100,Completed
+V-1052,24 May 2026,CENTRE A,Scan,3100,Completed
+V-1053,2026-06-10, Centre B ,Consultation,900,Cancelled
+V-1054,28 Jun 2026, Centre B ,Consultation,850,completed
+V-1055,5 Jun 2026,Centre C,Scan,"2,150",Completed
+V-1056,20/01/2026,Centre B,Consultation,₹750,Completed
+V-1057,9 Feb 2026,Centre D,lab test,₹1550,Completed
+V-1058,28 Feb 2026,Centre B,Scan,"Rs 3,250",Cancelled
+V-1059,01/05/2026,Centre C,Scan,"Rs 3,200",completed
+V-1060,3 May 2026,Centre C,Scan,"2,200",completed
+V-1061,2026-05-27,Centre A,Lab test,1400,Cancelled
+V-1061,2026-05-27,Centre A,Lab test,1400,Cancelled
+V-1062,26/02/2026, Centre B ,Procedure,"8,550",Completed
+V-1063,26 Jun 2026,Centre B,Scan,₹2650,Cancelled
+V-1064,15 Jun 2026,Centre B,lab test,1450,Completed
+V-1065,2026-02-11, Centre B ,Procedure,"Rs 8,950",completed
+V-1066,12/02/2026,Centre D,Scan,"Rs 2,900",Completed
+V-1067,16/05/2026, Centre B ,Consultation,₹750,completed
+V-1068,28/05/2026, Centre B ,Consultation,Rs 600,Completed
+V-1069,22/04/2026,Centre C,Consultation,Rs 850,Completed
+V-1070,10/02/2026,Centre D,Consultation,850,Completed
+V-1071,2026-06-03,Centre B,Consultation,₹700,Completed
+V-1072,2026-01-19,Centre A,Consultation,700,Completed
+V-1073,20/06/2026,Centre B,Lab test,₹1150,Completed
+V-1074,2026-03-17, Centre B ,lab test,"1,250",Completed
+V-1075,19/02/2026, Centre B ,Consultation,₹650,completed
+V-1076,01/06/2026, Centre B ,lab test,1800,Completed
+V-1077,2026-03-20,Centre D,lab test,₹1550,Completed
+V-1078,2026-06-21,Centre C,Lab test,1350,Cancelled
+V-1079,27 Jun 2026,Centre D,Lab test,"1,500",Completed
+V-1080,2026-03-20,Centre D,Consultation,Rs 850,completed
+V-1081,21/06/2026,Centre A,lab test,"Rs 1,700",completed
+V-1082,24/03/2026, Centre B ,Consultation,850,completed
+V-1083,23 Mar 2026,centre c,Lab test,"Rs 1,200",Completed
+V-1084,16 Jan 2026,Centre D,Consultation,850,Completed
+V-1085,1 Apr 2026,Centre B,lab test,"Rs 1,250",Completed
+V-1086,6 Mar 2026,Centre C,Consultation,,Completed
+V-1087,21/05/2026,Centre D,Consultation,850,completed
+V-1088,25/04/2026,Centre B,Procedure,"7,650",Completed
+V-1089,15 Jun 2026,Centre A,Procedure,₹8850,Cancelled
+V-1090,2026-06-15,Centre C,Procedure,"10,100",completed
+V-1091,27 May 2026,centre c,Lab test,"Rs 1,400",Completed
+V-1092,2026-02-15,Centre A,Procedure,"10,050",Completed
+V-1093,26/05/2026,Centre B,lab test,₹1250,completed
+V-1093,26/05/2026,Centre B,lab test,₹1250,completed
+V-1094,2026-03-12,Centre B,Procedure,11400,Cancelled
+V-1095,24 Feb 2026, Centre B ,lab test,₹1450,completed
+V-1096,2026-05-03, Centre B ,lab test,₹1500,Cancelled
+V-1097,3 Feb 2026,Centre D,lab test,"Rs 1,250",completed
+V-1098,2026-03-27,Centre A,Lab test,"1,700",Completed
+V-1099,2026-02-01,centre c,Procedure,N/A,Cancelled
+V-1100,11 May 2026,centre c,Procedure,8750,completed
+V-1101,2026-03-15,CENTRE A,Consultation,₹750,Completed
+V-1102,2026-02-06,Centre A,Procedure,"Rs 9,150",completed
+V-1103,2026-02-06,Centre B,lab test,₹1450,Completed
+V-1104,16/03/2026, Centre B ,Procedure,₹11000,Cancelled
+V-1105,19/06/2026,centre c,Scan,"3,200",Cancelled
+V-1106,02/06/2026,centre c,lab test,"1,250",Cancelled
+V-1107,05/02/2026,Centre D,Procedure,₹7600,completed
+V-1108,2026-05-23,Centre A,Consultation,Rs 650,Completed
+V-1108,2026-05-23,Centre A,Consultation,Rs 650,Completed
+V-1109,2026-03-14,Centre B,Scan,"Rs 2,250",Completed
+V-1110,2026-01-18,Centre C,Procedure,"9,500",Completed
+V-1111,2026-04-20,Centre A,Scan,"2,850",Cancelled
+V-1111,2026-04-20,Centre A,Scan,"2,850",Cancelled
+V-1112,19 Apr 2026,Centre D,lab test,₹1500,completed
+V-1113,03/03/2026,Centre A,Lab test,"Rs 1,500",Completed
+V-1114,2026-04-09,centre c,Consultation,Rs 550,Cancelled
+V-1115,2026-04-27,Centre B,Procedure,8200,completed
+V-1116,2026-02-19,Centre A,lab test,1200,completed
+V-1117,2026-04-05,Centre A,Consultation,,Completed
+V-1118,2026-06-15,Centre A,lab test,"1,350",Cancelled
+V-1119,09/02/2026,centre c,Consultation,₹650,completed
+V-1119,09/02/2026,centre c,Consultation,₹650,completed
+V-1120,2026-02-24,Centre A,Scan,₹3200,Cancelled
+V-1121,2026-05-01,CENTRE A,Consultation,600,Cancelled
+V-1122,16 Apr 2026,CENTRE A,lab test,₹1200,Completed
+V-1123,24 May 2026,centre c,Lab test,1650,Cancelled
+V-1124,16/03/2026,Centre C,Consultation,₹850,Completed
+V-1125,2026-01-26,Centre D,Scan,2300,Completed
+V-1126,17/02/2026,centre c,Consultation,700,completed
+V-1127,2026-05-15,centre c,Consultation,₹600,Completed
+V-1127,2026-05-15,centre c,Consultation,₹600,Completed
+V-1128,2026-06-07,Centre D,Scan,"3,150",Completed
+V-1129,10/01/2026,Centre D,Lab test,"1,500",completed
+V-1130,2026-05-21,centre c,Consultation,Rs 650,Completed
+V-1131,14/06/2026,Centre A,Consultation,N/A,Completed
+V-1132,2026-03-28, Centre B ,lab test,₹1200,completed
+V-1133,13 May 2026,CENTRE A,Consultation,600,completed
+V-1134,2026-05-01,CENTRE A,Scan,3300,Completed
+V-1135,17/06/2026,Centre C,lab test,"1,250",completed
+V-1136,19 Jun 2026, Centre B ,Consultation,750,Completed
+V-1137,12 Apr 2026,Centre A,Procedure,"Rs 7,600",Completed
+V-1138,2026-04-19,CENTRE A,Lab test,"Rs 1,300",completed
+V-1139,26 Jun 2026,CENTRE A,Consultation,600,Cancelled
+V-1140,2026-02-23,Centre C,Lab test,₹1600,Cancelled
+V-1141,2026-02-04,CENTRE A,lab test,"1,700",Cancelled
+V-1142,2026-06-08,Centre D,Procedure,9600,Cancelled
+V-1143,2026-04-28,Centre B,Lab test,1350,Cancelled
+V-1144,12/02/2026,Centre B,Consultation,Rs 800,Completed
+V-1145,13/06/2026,CENTRE A,Procedure,"Rs 10,900",Cancelled
+V-1146,02/01/2026,Centre D,Consultation,₹800,Cancelled
+V-1147,26 Apr 2026,Centre B,lab test,"1,100",Cancelled
+V-1147,26 Apr 2026,Centre B,lab test,"1,100",Cancelled
+V-1148,9 May 2026,Centre D,Lab test,₹1650,Completed
+V-1149,8 May 2026,CENTRE A,Consultation,Rs 850,Cancelled
+V-1150,2026-02-04,CENTRE A,lab test,₹1200,Completed
